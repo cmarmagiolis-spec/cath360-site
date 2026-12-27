@@ -2,17 +2,6 @@
  "updated": "2026-12-27T04:16:50.107Z",
  "stories": [
   {
-   "id": "bright-hemorrhoid-artery-embolization-study",
-   "cat": "Endovascular",
-   "src": "News",
-   "date": "2026-12-22",
-   "dateLabel": "22 Dec 2026",
-   "title": "BRIGHT: hemorrhoid artery embolization study",
-   "summary": "European registry (250 patients) to test whether coil hemorrhoid artery embolization reduces bleeding at 12 months in grade II-III hemorrhoids.",
-   "url": "https://evtoday.com/news/enrollment-begins-in-bright-study-of-hemorrhoid-embolization",
-   "icon": "vessel"
-  },
-  {
    "id": "biomag-ii-design-freesolve-magnesium-scaffold",
    "cat": "Coronary",
    "src": "EIJ",
