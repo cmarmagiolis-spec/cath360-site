@@ -1,6 +1,50 @@
 {
- "updated": "2026-12-27T04:16:50.107Z",
+ "updated": "2026-12-27T15:31:18.719Z",
  "stories": [
+  {
+   "id": "heart-rate-and-intraprocedural-events-in-ami-pci",
+   "cat": "Coronary",
+   "src": "Front CVM",
+   "date": "2026-12-23",
+   "dateLabel": "23 Dec 2026",
+   "title": "Heart rate and intraprocedural events in AMI PCI",
+   "summary": "In 160 AMI patients undergoing PCI, higher heart rate before the procedure was linked to intraprocedural hemodynamic, rhythm or coronary events (16 patients); exploratory, single-centre.",
+   "url": "https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2026.2055066/full",
+   "icon": "wave"
+  },
+  {
+   "id": "balloon-vs-self-expanding-tavr-valves",
+   "cat": "Structural",
+   "src": "Circ CI",
+   "date": "2026-12-23",
+   "dateLabel": "23 Dec 2026",
+   "title": "Balloon- vs self-expanding TAVR valves",
+   "summary": "In a 2,996-patient multicenter cohort, balloon-expandable valves had fewer 30-day early safety events than self-expanding valves (20.1% vs 28.0%), including when choice reflected operator preference.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43230671",
+   "icon": "valve"
+  },
+  {
+   "id": "ivus-myocardial-bridges-after-cto-pci",
+   "cat": "Imaging",
+   "src": "Front CVM",
+   "date": "2026-12-23",
+   "dateLabel": "23 Dec 2026",
+   "title": "IVUS myocardial bridges after CTO-PCI",
+   "summary": "IVUS-detected myocardial bridges (24% of 401 CTO-PCI patients) were independently linked to higher 2-year MACE (21.6% vs 9.2%; HR 1.96).",
+   "url": "https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2026.2041143/full",
+   "icon": "ct"
+  },
+  {
+   "id": "safe-pfo-design-cocoon-vs-amplatzer",
+   "cat": "Structural",
+   "src": "EIJ",
+   "date": "2026-12-21",
+   "dateLabel": "21 Dec 2026",
+   "title": "SAFE-PFO design (Cocoon vs Amplatzer)",
+   "summary": "Planned 1,260-patient, 3:1 randomized European trial testing whether the Cocoon PFO occluder is noninferior to Amplatzer for 12-month stroke/TIA or death; no results yet.",
+   "url": "https://eurointervention.pcronline.com/article/cocoon-versus-amplatzer-device-for-percutaneous-patent-foramen-ovale-closure-rationale-and-design-of-the-safe-pfo-trial",
+   "icon": "drop"
+  },
   {
    "id": "biomag-ii-design-freesolve-magnesium-scaffold",
    "cat": "Coronary",
