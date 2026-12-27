@@ -10,17 +10,20 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--navy:#04264f;--blue:#0a4a86;--red:#c00008}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;height:100dvh;overflow:hidden;display:grid;grid-template-rows:12dvh minmax(0,1fr) auto;background:#3cc6cf;color:var(--navy);font:600 14px/1.3 "Plus Jakarta Sans",system-ui,sans-serif}
 header{background:repeating-linear-gradient(180deg,#3cc6cf 0 34px,#31b3bd 34px 68px);position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,22px);padding:0 16px;min-height:0;overflow:hidden}
-h1{margin:0;flex:none}
+h1{margin:0;flex:none;position:relative}
+h1 span{position:absolute;left:100%;top:4%;margin-left:-5px;font-size:13px;line-height:1;font-weight:700}
 h1 img{display:block;height:10.6dvh;width:auto}
-.tag{margin:0;font-weight:700;font-size:clamp(15px,min(1.5vw,2.6dvh),21px);line-height:1.2}
-.tag small{display:block;margin-top:3px;font-size:14px;font-weight:600}
+.tag{margin:0 0 0 6px;padding-left:clamp(14px,1.8vw,26px);border-left:3px solid;border-image:linear-gradient(var(--navy),var(--red)) 1;font-weight:600;font-size:clamp(13px,2dvh,17px);line-height:1.2}
+.tag b{display:block;font-weight:800;font-size:clamp(20px,min(2.3vw,3.7dvh),32px);line-height:1.12;letter-spacing:-.02em}
+.tag small{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:14px;font-weight:700}
+.tag svg{width:46px;height:16px;flex:none}
 .sub{position:absolute;right:24px;top:50%;translate:0 -50%;min-height:44px;padding:0 20px;border:3px solid #1b1b1f;border-radius:14px;background:var(--red);color:#fff;font:700 16px "Plus Jakarta Sans",system-ui,sans-serif;box-shadow:3px 4px 0 #1b1b1f;cursor:pointer}
 .sub:active{translate:2px calc(-50% + 3px);box-shadow:none}
 .sub:focus-visible,dialog :focus-visible{outline:3px solid #0a4a86;outline-offset:3px}
@@ -58,7 +61,8 @@ footer a:focus-visible,nav button:focus-visible{outline:3px solid #8fd3ff;outlin
  footer{display:none}
  header{justify-content:flex-start;gap:9px;padding:0 10px}
  h1 img{height:min(max(56px,8.8dvh),17vw)}
- .tag{flex:1;font-size:12.5px;line-height:1.15}.tag small{font-size:12px;margin-top:2px}
+ h1 span{font-size:9px;margin-left:-9px;top:1%}
+ .tag{flex:1;margin:0;padding-left:9px;border-left-width:2px;font-size:11.5px;line-height:1.15}.tag b{font-size:clamp(13px,3.75vw,15.5px);line-height:1.08}.tag small{font-size:11.5px;margin-top:3px}.tag svg{display:none}
  header .sub{position:static;translate:none;flex:none;padding:0 11px;font-size:15px}
  main{display:flex;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
  main::-webkit-scrollbar{display:none}
@@ -69,11 +73,12 @@ footer a:focus-visible,nav button:focus-visible{outline:3px solid #8fd3ff;outlin
  nav a,nav button{display:grid;width:100%;border:0;background:none;font:inherit;cursor:pointer;place-items:center;min-height:50px;padding:4px;text-align:center;color:#c9dcf0;text-decoration:none;border-top:4px solid transparent}
  nav a[aria-current]{color:#fff;border-top-color:#ff3b43}
 }
+@media (max-width:385px){header{gap:7px;padding:0 8px}h1 img{height:min(56px,14.5vw)}header .sub{font-size:13.5px;padding:0 8px}.tag{padding-left:7px;font-size:10.5px}.tag b{font-size:13px}.tag small{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><h1><img src="logo.webp" alt="Cath360" width="1200" height="636"></h1><p class="tag">The digital home of interventional cardiology.<small>By ACMA Medical</small></p><button class="sub" id="subOpen" type="button">Subscribe</button></header>
+<header><h1><img src="logo.webp" alt="Cath360" width="1200" height="636"><span>™</span></h1><p class="tag">The digital home of <b>interventional cardiology.</b><small><svg viewBox="0 0 46 16" fill="none" stroke="#c00008" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 9h13l3-3 3 5 4-10 4 14 3-6h14"/></svg>By ACMA Medical</small></p><button class="sub" id="subOpen" type="button">Subscribe</button></header>
 <dialog id="subBox" aria-labelledby="subT">
   <button class="x" id="subX" type="button" aria-label="Close">×</button>
   <h2 id="subT">Cath360 Weekly</h2>
@@ -91,8 +96,8 @@ footer a:focus-visible,nav button:focus-visible{outline:3px solid #8fd3ff;outlin
   <section id="thisday"><div class="app"><iframe src="thisday/index.html" title="This Day in Cardiology" allow="fullscreen; clipboard-write; web-share"></iframe><button class="bar" type="button"></button></div></section>
 </main>
 <nav aria-label="Apps"><a href="#news">Cath Lab Daily</a><a href="#quiz">Quiz Battle</a><a href="#thisday">This Day</a><button type="button" id="more" aria-haspopup="dialog">More</button></nav>
-<footer><p><span class="links"><a href="info/index.html#about">About</a><a href="info/index.html#editorial-board">Editorial Board</a><a href="info/index.html#contact">Contact</a><a href="info/index.html#privacy">Privacy</a><a href="info/index.html#terms">Terms</a><a href="info/index.html#disclosures">Disclosures</a><a href="info/index.html#report-an-error">Report an Error</a></span> &nbsp; © 2026 ACMA Medical LLC. All rights reserved.</p><p>Cath360 is an educational platform for healthcare professionals. Content is provided for educational purposes and does not replace independent clinical judgment.</p></footer>
-<dialog id="moreBox" aria-label="About Cath360"><button class="x" type="button" aria-label="Close">×</button><h2>Cath360</h2><div class="links"><a href="info/index.html#about">About</a><a href="info/index.html#editorial-board">Editorial Board</a><a href="info/index.html#contact">Contact</a><a href="info/index.html#privacy">Privacy</a><a href="info/index.html#terms">Terms</a><a href="info/index.html#disclosures">Disclosures</a><a href="info/index.html#report-an-error">Report an Error</a></div><p>© 2026 ACMA Medical LLC. All rights reserved.</p><p>Cath360 is an educational platform for healthcare professionals. Content is provided for educational purposes and does not replace independent clinical judgment.</p></dialog>
+<footer><p><span class="links"><a href="info/index.html#about">About</a><a href="info/index.html#editorial-board">Editorial Board</a><a href="info/index.html#contact">Contact</a><a href="info/index.html#privacy">Privacy</a><a href="info/index.html#terms">Terms</a><a href="info/index.html#disclosures">Disclosures</a><a href="info/index.html#report-an-error">Report an Error</a></span> &nbsp; © 2026 ACMA Medical LLC. All rights reserved. CATH360™ is a trademark of ACMA Medical LLC.</p><p>Cath360 is an educational platform for healthcare professionals. Content is provided for educational purposes and does not replace independent clinical judgment.</p></footer>
+<dialog id="moreBox" aria-label="About Cath360"><button class="x" type="button" aria-label="Close">×</button><h2>Cath360</h2><div class="links"><a href="info/index.html#about">About</a><a href="info/index.html#editorial-board">Editorial Board</a><a href="info/index.html#contact">Contact</a><a href="info/index.html#privacy">Privacy</a><a href="info/index.html#terms">Terms</a><a href="info/index.html#disclosures">Disclosures</a><a href="info/index.html#report-an-error">Report an Error</a></div><p>© 2026 ACMA Medical LLC. All rights reserved. CATH360™ is a trademark of ACMA Medical LLC.</p><p>Cath360 is an educational platform for healthcare professionals. Content is provided for educational purposes and does not replace independent clinical judgment.</p></dialog>
 <dialog id="infoBox" aria-label="About Cath360"><button class="x" type="button" aria-label="Close">×</button><iframe title="About Cath360"></iframe></dialog>
 <script src="site.js"></script>
 <script>
