@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This Day in Cardiology</title>
+<meta name="claude:search" content="A daily cardiology history feed: each day of the year shows one post about an interventional cardiology pioneer, a device or procedure first, a landmark trial or a cardiology legend, with a small picture that links to its Wikipedia article or a PubMed search link. Teal app-style design with coloured category circles, a week strip and a searchable month-by-month archive. Also called On This Day in Cardiology or a cardiology history calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#1d8f98,#0c3a3f);--t1:#3cc6cf;--t2:#31b3bd;--ink:#1b1b1f;--deep:#0b4f56;--deep2:#0e636b;
+--P:#e8384f;--PL:#ffe1e5;--F:#3a86ff;--FL:#e0ecff;--T:#9b5de5;--TL:#efe4ff;--L:#ff9f1c;--LL:#fff0d9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page) radial-gradient(circle at 20% 0,rgba(255,255,255,.18),transparent 60%);color:var(--ink);font:500 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+#app{max-width:520px;margin:0 auto;min-height:100vh;background:repeating-linear-gradient(180deg,var(--t1) 0 34px,var(--t2) 34px 68px);box-shadow:0 0 0 3px var(--ink),0 20px 60px rgba(0,0,0,.35);padding-bottom:30px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ttl{font:800 20px/1.1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.2px;color:#fff;margin:0}
+.band{background:var(--deep2);border-block:3px solid var(--ink);margin:16px 0 0;padding:7px 14px;text-align:center}
+.c-P{--c:var(--P);--l:var(--PL)}.c-F{--c:var(--F);--l:var(--FL)}.c-T{--c:var(--T);--l:var(--TL)}.c-L{--c:var(--L);--l:var(--LL)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>@media(min-width:1100px) and (min-height:700px){body{zoom:1.3}}</style>
+</head>
+<body>
+<div id="app">
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-bottom:4px solid var(--ink);display:grid;grid-template-columns:52px 1fr 52px;align-items:center;padding:8px 8px 6px}
+.logo{font:800 clamp(22px,6vw,30px)/1.05 "Plus Jakarta Sans";letter-spacing:-.6px;text-align:center;margin:0}
+.sub{display:block;font:600 12.5px/1.2 "Plus Jakarta Sans";color:#bfe9ec;margin-top:4px}
+.ib{width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;box-shadow:2px 2px 0 var(--ink);color:var(--ink);font:800 22px/1 "Plus Jakarta Sans"}
+.ib:active{transform:translate(2px,2px);box-shadow:none}
+.today{display:block;margin:10px auto 0;background:#fff;border:3px solid var(--ink);border-radius:22px;min-height:40px;padding:0 16px;font:800 14px "Plus Jakarta Sans";box-shadow:2px 3px 0 var(--ink)}
+.today[hidden]{display:none}
+</style>
+<header>
+  <button class="ib" id="prev" aria-label="Previous day">‹</button>
+  <h1 class="logo">This Day in Cardiology<span class="sub" id="sub">&nbsp;</span></h1>
+  <button class="ib" id="next" aria-label="Next day">›</button>
+</header>
+<button class="today" id="toToday" hidden>Back to today</button>
+
+<style>
+.post{margin:14px 12px 0;background:var(--l);border:3px solid var(--ink);border-radius:18px;box-shadow:3px 4px 0 rgba(0,0,0,.35);overflow:hidden}
+.hero{position:relative;background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.35) 0 16%,transparent 42%),var(--c);border-bottom:3px solid var(--ink);padding:16px;min-height:190px;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;color:#fff}
+.hero .yr{font:800 clamp(56px,17vw,84px)/.9 "Plus Jakarta Sans";letter-spacing:-3px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.hero .md{font:800 18px/1.2 "Plus Jakarta Sans";margin-top:6px}
+.hero .kind{display:inline-block;margin-top:10px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:1px 9px;font:700 12.5px/1.6 "Plus Jakarta Sans"}
+.badge{width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.22);border:3px solid var(--ink);display:grid;place-items:center;box-shadow:inset -6px -8px 0 rgba(0,0,0,.15)}
+.badge svg{width:70px;height:70px}
+.pbody{padding:14px 16px 16px}
+.pbody h2{margin:0 0 6px;font:800 22px/1.2 "Plus Jakarta Sans";letter-spacing:-.4px;color:var(--ink)}
+.pbody p{margin:0;font:500 16px/1.55 "Plus Jakarta Sans"}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;border-radius:12px;border:3px solid var(--ink);box-shadow:2px 3px 0 var(--ink);font:800 15px "Plus Jakarta Sans";text-decoration:none;color:var(--ink);background:#fff}
+.btn.pri{background:var(--deep);color:#fff}
+.btn:active{transform:translate(2px,3px);box-shadow:none}
+.pbody::after{content:"";display:block;clear:both}
+.wiki{float:right;width:116px;margin:2px 0 8px 14px;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;box-shadow:2px 3px 0 var(--ink)}
+.wiki[hidden],.acts[hidden]{display:none}
+.wiki:active{transform:translate(2px,3px);box-shadow:none}
+.wiki .pic{display:grid;place-items:center;height:124px;background:var(--c)}
+.wiki .pic img{width:100%;height:124px;object-fit:cover;object-position:50% 20%;display:block;background:#fff}
+.wiki .pic svg{width:64px;height:64px}
+.wiki .cap{display:block;padding:4px;text-align:center;border-top:3px solid var(--ink);font:700 13px/1.4 "Plus Jakarta Sans"}
+</style>
+<article class="post c-P" id="post" aria-live="polite">
+  <div class="hero"><div><div class="yr" id="yr"></div><div class="md" id="md"></div><span class="kind" id="kind"></span></div><div class="badge" id="badge" aria-hidden="true"></div></div>
+  <div class="pbody">
+    <a class="wiki" id="wiki" target="_blank" rel="noopener" hidden><span class="pic" id="wpic"></span><span class="cap">Wikipedia ↗</span></a>
+    <h2 id="ptitle">Loading today's story…</h2>
+    <p id="ptext"></p>
+    <div class="acts" id="acts">
+      <a class="btn pri" id="plink" href="#" target="_blank" rel="noopener">Read more</a>
+    </div>
+  </div>
+</article>
+
+<style>
+.week{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 12px 6px}
+.wk{flex:none;width:132px;scroll-snap-align:start;text-align:left;background:var(--l);border:3px solid var(--ink);border-radius:14px;padding:8px 10px;box-shadow:2px 3px 0 rgba(0,0,0,.3)}
+.wk b{display:block;font:800 13px "Plus Jakarta Sans";color:var(--c)}
+.wk span{display:block;font:700 13px/1.3 "Plus Jakarta Sans";margin-top:2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wk.on{outline:4px solid #fff;outline-offset:1px}
+</style>
+<div class="band"><h2 class="ttl">The week ahead</h2></div>
+<div class="week" id="week"></div>
+
+<style>
+.circles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:16px 10px 4px}
+.circ{position:relative;aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.6) 0 12%,transparent 34%),var(--c);box-shadow:inset -5px -7px 0 rgba(0,0,0,.18),3px 4px 0 rgba(0,0,0,.35);display:grid;place-items:center;padding:2px;text-align:center;font:800 clamp(10px,2.9vw,13.5px)/1.1 "Plus Jakarta Sans";color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);transition:transform .12s}
+.circ[aria-pressed=true]{transform:scale(1.1);outline:4px solid #fff;outline-offset:2px}
+.circ .n{position:absolute;top:-9px;right:-5px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:0 6px;font:800 11px/1.4 "Plus Jakarta Sans";color:var(--ink);text-shadow:none}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;padding:12px 12px 0}
+.tools input,.tools select{width:100%;min-height:46px;border:3px solid var(--ink);border-radius:12px;padding:0 12px;font:600 16px "Plus Jakarta Sans";background:#fff;color:var(--ink)}
+.list{padding:4px 12px 0}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;background:var(--l);border:3px solid var(--ink);border-radius:14px;padding:8px 10px;margin-top:10px;box-shadow:2px 3px 0 rgba(0,0,0,.3)}
+.row .dt{width:56px;height:56px;border-radius:50%;background:var(--c);border:3px solid var(--ink);display:grid;place-items:center;color:#fff;font:800 12px/1.05 "Plus Jakarta Sans";text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.row .dt big{display:block;font-size:18px}
+.row b{display:block;font:800 15px/1.25 "Plus Jakarta Sans"}
+.row small{font:600 12.5px "Plus Jakarta Sans";color:#4a4a55}
+.empty{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:20px;text-align:center;margin-top:12px;font-weight:700}
+.note{font-size:12.5px;color:#063a3e;text-align:center;margin:16px 18px 0;font-weight:700}
+</style>
+<div class="band"><h2 class="ttl">Browse the year</h2></div>
+<div class="circles" id="cats" role="toolbar" aria-label="Filter by category"></div>
+<div class="tools">
+  <input id="q" type="search" placeholder="Search: Gruentzig, TAVR, FFR…" aria-label="Search posts">
+  <select id="month" aria-label="Month"></select>
+</div>
+<div class="list" id="list"></div>
+<p class="note">One story for every day of the year. Tap the picture for Wikipedia; other stories link to a PubMed search. "From the archives" posts mark events whose exact day isn't documented.</p>
+
+</div>
+<script>
+{
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const CAT={P:'Pioneers',F:'Firsts',T:'Trials',L:'Legends'};
+const KIND={P:'Interventional pioneer',F:'Device or procedure first',T:'Landmark trial',L:'Cardiology legend'};
+const ICON={
+ P:'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M6 56 C20 50 18 30 30 26 S46 12 58 8"/><circle cx="58" cy="8" r="3" fill="#fff"/><path d="M10 44 l8 8"/></svg>',
+ F:'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><rect x="10" y="22" width="44" height="20" rx="4"/><path d="M10 22 l11 20 l11-20 l11 20 l11-20"/></svg>',
+ T:'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M8 56 H58"/><path d="M16 50 V34 M28 50 V22 M40 50 V30 M52 50 V12"/></svg>',
+ L:'<svg viewBox="0 0 64 64"><path d="M32 56s-22-13-22-29a12 12 0 0 1 22-7 12 12 0 0 1 22 7c0 16-22 29-22 29z" fill="none" stroke="#fff" stroke-width="4"/><path d="M14 32 h10 l4-8 l6 16 l4-8 h12" fill="none" stroke="#fff" stroke-width="3.5"/></svg>'
+};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=id=>document.getElementById(id);
+let P=[],idx={},cur='',todayKey='',cat='All';
+const pad=n=>String(n).padStart(2,'0');
+const label=k=>MON[+k.slice(0,2)-1]+' '+(+k.slice(3));
+const short=k=>MON[+k.slice(0,2)-1].slice(0,3)+' '+(+k.slice(3));
+const isWiki=u=>u.startsWith('https://en.wikipedia.org/wiki/');
+// The picture is the lead image of the linked Wikipedia article (freely licensed ones only), looked up when the story opens.
+const pics={};
+function wikiPic(u){
+ const t=decodeURIComponent(u.split('/wiki/')[1].split('#')[0]);
+ return pics[t]??=fetch('https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=330&redirects=1&format=json&formatversion=2&origin=*&titles='+encodeURIComponent(t))
+  .then(r=>r.json()).then(d=>d.query.pages[0].thumbnail?.source||'').catch(()=>{delete pics[t];return ''});
+}
+function showWiki(o,k){
+ const w=isWiki(o.u);$('wiki').hidden=!w;$('acts').hidden=w;if(!w)return;
+ $('wiki').href=o.u;$('wiki').setAttribute('aria-label','Read about this on Wikipedia: '+o.t);$('wpic').innerHTML=ICON[o.c];
+ wikiPic(o.u).then(src=>{if(!src||cur!==k||!/^https:\/\/upload\.wikimedia\.org\//.test(src))return;const i=new Image();i.alt='';i.onload=()=>{if(cur===k)$('wpic').replaceChildren(i)};i.src=src});
+}
+function keyFor(d){let k=pad(d.getMonth()+1)+'-'+pad(d.getDate());return k==='02-29'?'02-28':k}
+function shift(k,n){const i=P.findIndex(o=>o.d===k);return P[(i+n+P.length)%P.length].d}
+function show(k,push){
+ const o=idx[k];if(!o)return;cur=k;
+ const post=$('post');post.className='post c-'+o.c;
+ $('yr').textContent=o.y;
+ $('md').textContent=o.p==='d'?label(k):(o.p==='m'?'This month · '+MON[+k.slice(0,2)-1]:'From the archives');
+ $('kind').textContent=KIND[o.c];
+ $('badge').innerHTML=ICON[o.c];
+ $('ptitle').textContent=o.t;$('ptext').textContent=o.b;
+ const a=$('plink');a.href=/^https:\/\//.test(o.u)?o.u:'#';a.textContent='Find it on PubMed';showWiki(o,k);
+ $('sub').textContent=label(k)+(k===todayKey?' · Today':'');
+ $('toToday').hidden=k===todayKey;
+ renderWeek();
+ if(push!==false){try{history.replaceState(null,'','#d-'+k)}catch(e){}}
+}
+function renderWeek(){
+ let k=todayKey,h='';
+ for(let i=0;i<7;i++){const o=idx[k];h+=`<button class="wk c-${o.c}${k===cur?' on':''}" data-k="${k}"><b>${i===0?'Today':short(k)}</b><span>${esc(o.t)}</span></button>`;k=shift(k,1)}
+ $('week').innerHTML=h;
+}
+function renderCats(){
+ $('cats').innerHTML=['All','P','F','T','L'].map(c=>`<button class="circ${c==='All'?'':' c-'+c}" style="${c==='All'?'--c:#0b4f56':''}" data-c="${c}" aria-pressed="${cat===c}">${c==='All'?'All':CAT[c]}<span class="n">${c==='All'?P.length:P.filter(o=>o.c===c).length}</span></button>`).join('');
+}
+function renderList(){
+ const q=$('q').value.trim().toLowerCase(),m=$('month').value;
+ let L=P.filter(o=>(cat==='All'||o.c===cat)&&(m==='all'||o.d.slice(0,2)===m));
+ if(q)L=L.filter(o=>(o.t+' '+o.b+' '+o.y).toLowerCase().includes(q));
+ $('list').innerHTML=L.length?L.slice(0,200).map(o=>`<button class="row c-${o.c}" data-k="${o.d}"><span class="dt">${MON[+o.d.slice(0,2)-1].slice(0,3)}<big>${+o.d.slice(3)}</big></span><span><b>${esc(o.t)}</b><small>${o.y} · ${CAT[o.c]}</small></span></button>`).join(''):'<div class="empty">No posts match.</div>';
+}
+function goto(k){show(k);window.scrollTo({top:0,behavior:'smooth'})}
+$('prev').addEventListener('click',()=>show(shift(cur,-1)));
+$('next').addEventListener('click',()=>show(shift(cur,1)));
+$('toToday').addEventListener('click',()=>show(todayKey));
+$('week').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)show(b.dataset.k)});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)goto(b.dataset.k)});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;renderCats();renderList()});
+$('q').addEventListener('input',renderList);$('month').addEventListener('change',renderList);
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowLeft')show(shift(cur,-1));if(e.key==='ArrowRight')show(shift(cur,1))});
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#d-(\d\d-\d\d)$/);if(m&&idx[m[1]])show(m[1],false)});
+const now=new Date();todayKey=keyFor(now);
+$('month').innerHTML='<option value="all">All months</option>'+MON.map((n,i)=>`<option value="${pad(i+1)}">${n}</option>`).join('');
+$('month').value=pad(now.getMonth()+1);
+fetch('posts.json').then(r=>r.json()).then(rows=>{
+ P=rows.map(r=>({d:r[0],y:r[1],c:r[2],p:r[3],t:r[4],b:r[5],u:r[6]}));
+ P.forEach(o=>idx[o.d]=o);
+ const m=location.hash.match(/^#d-(\d\d-\d\d)$/);
+ renderCats();show(m&&idx[m[1]]?m[1]:todayKey,false);renderList();
+}).catch(()=>{$('ptitle').textContent='The stories could not be loaded. Please refresh.'});
+}
+</script>
+<script src="../bridge.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cath360</title>
+<meta name="claude:search" content="Cath360 home page for interventional cardiology. The Cath360 logo sits on top and three live apps fill the rest: Cath Lab Daily news, Cath360 Quiz Battle and This Day in Cardiology. Double-click an app for full screen, Esc to return; on a phone, swipe between them.">
+<meta name="description" content="Cath360: daily interventional cardiology news, the Cath360 Quiz Battle and This Day in Cardiology, all on one page.">
+<meta name="theme-color" content="#3cc6cf">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#04264f;--blue:#0a4a86;--red:#c00008}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;height:100dvh;overflow:hidden;display:grid;grid-template-rows:20dvh minmax(0,1fr);background:#3cc6cf;color:var(--navy);font:600 14px/1.3 "Plus Jakarta Sans",system-ui,sans-serif}
+header{background:repeating-linear-gradient(180deg,#3cc6cf 0 34px,#31b3bd 34px 68px);position:relative;display:grid;place-items:center;padding:1.2dvh 16px;min-height:0;overflow:hidden}
+h1{margin:0;height:100%;display:grid;place-items:center;min-height:0}
+h1 img{display:block;height:17.6dvh;width:auto;max-width:calc(100vw - 32px);object-fit:contain}
+.sub{position:absolute;right:24px;top:50%;translate:0 -50%;min-height:48px;padding:0 20px;border:3px solid #1b1b1f;border-radius:14px;background:var(--red);color:#fff;font:700 16px "Plus Jakarta Sans",system-ui,sans-serif;box-shadow:3px 4px 0 #1b1b1f;cursor:pointer}
+.sub:active{translate:2px calc(-50% + 3px);box-shadow:none}
+.sub:focus-visible,dialog :focus-visible{outline:3px solid #0a4a86;outline-offset:3px}
+dialog{width:min(440px,calc(100vw - 32px));border:3px solid #1b1b1f;border-radius:18px;padding:24px;background:#fff;color:var(--navy);box-shadow:5px 6px 0 rgba(0,0,0,.4);font-size:16px;line-height:1.5}
+dialog::backdrop{background:rgba(4,38,79,.65)}
+dialog h2{margin:0 44px 6px 0;font-size:24px;line-height:1.15}dialog p{margin:0 0 14px;font-weight:600}
+dialog label{display:block;font-weight:700;margin-bottom:6px}
+dialog input{width:100%;min-height:48px;padding:0 12px;border:3px solid #1b1b1f;border-radius:12px;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;background:#fff;color:#1b1b1f}
+dialog .sub{position:static;translate:none;width:100%;margin-top:14px}dialog .sub:disabled{background:#66707c;box-shadow:none;cursor:default}
+dialog .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;background:none;font-size:26px;color:inherit;cursor:pointer}
+dialog small{display:block;margin-top:12px;font-size:13px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--navy);border-top:4px solid var(--navy)}
+section{position:relative}
+.app{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--navy)}
+.app.full{position:fixed;z-index:10}
+iframe{display:block;width:100%;height:100%;border:0;background:#1d8f98}
+.bar{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:36px;padding:0 12px;border:0;background:var(--navy);color:#fff;font:inherit;cursor:pointer}
+.bar:hover{background:var(--blue)}
+.bar:focus-visible,nav a:focus-visible{outline:3px solid #8fd3ff;outline-offset:-3px}
+.bar svg{width:16px;height:16px;flex:none}
+.full .bar{background:var(--red)}
+nav{display:none}
+@media (max-width:899px){
+ body{grid-template-rows:16dvh minmax(0,1fr) auto}
+ header{display:flex;justify-content:space-between;gap:12px}
+ h1 img{height:14dvh;max-width:calc(100vw - 170px)}
+ header .sub{position:static;translate:none;flex:none;padding:0 14px}
+ main{display:flex;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+ main::-webkit-scrollbar{display:none}
+ section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+ .full .bar{min-height:48px}
+ .app:not(.full) .bar{min-height:44px;background:var(--blue)}
+ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
+ nav a{display:grid;place-items:center;min-height:50px;padding:4px;text-align:center;color:#c9dcf0;text-decoration:none;border-top:4px solid transparent}
+ nav a[aria-current]{color:#fff;border-top-color:#ff3b43}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1><img src="logo.webp" alt="Cath360" width="1200" height="636"></h1><button class="sub" id="subOpen" type="button">Subscribe</button></header>
+<dialog id="subBox" aria-labelledby="subT">
+  <button class="x" id="subX" type="button" aria-label="Close">×</button>
+  <h2 id="subT">Cath360 weekly update</h2>
+  <p>One email a week: the top interventional cardiology news, new quiz questions and this week in cardiology history.</p>
+  <form id="subForm" method="post" target="_blank">
+    <label for="subMail">Email address</label>
+    <input id="subMail" type="email" autocomplete="email" required placeholder="you@example.com">
+    <button class="sub" id="subGo">Send me the weekly update</button>
+  </form>
+  <small id="subNote">Your email is used only for this update. Unsubscribe any time.</small>
+</dialog>
+<main id="apps">
+  <section id="news"><div class="app"><iframe src="news/index.html" title="Cath Lab Daily" allow="fullscreen; clipboard-write; web-share"></iframe><button class="bar" type="button"></button></div></section>
+  <section id="quiz"><div class="app"><iframe src="quiz/index.html" title="Cath360 Quiz Battle" allow="fullscreen; clipboard-write; web-share"></iframe><button class="bar" type="button"></button></div></section>
+  <section id="thisday"><div class="app"><iframe src="thisday/index.html" title="This Day in Cardiology" allow="fullscreen; clipboard-write; web-share"></iframe><button class="bar" type="button"></button></div></section>
+</main>
+<nav aria-label="Apps"><a href="#news">Cath Lab Daily</a><a href="#quiz">Quiz Battle</a><a href="#thisday">This Day</a></nav>
+<script src="site.js"></script>
+<script>
+{
+// Each app loads bridge.js, which reports double-clicks and Esc from inside its frame.
+const apps=[...document.querySelectorAll('.app')],main=document.getElementById('apps'),links=[...document.querySelectorAll('nav a')];
+const touch=matchMedia('(hover:none)');
+const OPEN='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5"/></svg>';
+let full=null;
+const frame=a=>a.querySelector('iframe');
+function paint(){for(const a of apps){const on=a===full,t=frame(a).title;a.classList.toggle('full',on);
+  const b=a.querySelector('.bar');b.innerHTML=on?(touch.matches?'Close full screen':'Press Esc or click here to go back'):OPEN+(touch.matches?'Open full screen':'Double-click for full screen');
+  b.setAttribute('aria-label',on?'Close full screen':'Open '+t+' in full screen');
+  frame(a).contentWindow.postMessage({cath360:'state',full:on},'*')}}
+function open(a){if(full)return;full=a;paint();
+  // Phones without element full screen (iPhone) keep the page-filling view.
+  try{a.requestFullscreen?.().catch(()=>{})}catch(e){}
+  frame(a).focus();cathCount('fullscreen-'+a.parentNode.id,frame(a).title+': full screen')}
+function close(){if(!full)return;full=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});paint()}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('message',e=>{const a=apps.find(x=>frame(x).contentWindow===e.source);if(!a||!e.data)return;
+  if(e.data.cath360==='open')open(a);else if(e.data.cath360==='close')close();else if(e.data.cath360==='used')cathCount('used-'+a.parentNode.id,frame(a).title+': used');
+  else if(e.data.cath360==='ready')paint();
+  else if(e.data.cath360==='link'&&/^https:\/\//.test(e.data.url)){const l=document.createElement('a');l.href=e.data.url;l.target='_blank';l.rel='noopener';document.body.append(l);l.click();l.remove()}});
+for(const a of apps)a.querySelector('.bar').addEventListener('click',()=>a===full?close():open(a));
+const go=(i,b)=>main.scrollTo({left:i*main.clientWidth,behavior:b});
+links.forEach((l,i)=>l.addEventListener('click',e=>{e.preventDefault();go(i,matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth')}));
+let cur=0;
+function mark(){cur=Math.round(main.scrollLeft/main.clientWidth);links.forEach((l,i)=>i===cur?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'))}
+main.addEventListener('scroll',mark,{passive:true});
+// Subscribe
+const box=document.getElementById('subBox'),form=document.getElementById('subForm'),mail=document.getElementById('subMail'),ready=CATH360.subscribeAction.startsWith('https://');
+if(ready){form.action=CATH360.subscribeAction;mail.name=CATH360.subscribeField}
+else{mail.disabled=document.getElementById('subGo').disabled=true;document.getElementById('subGo').textContent='Sign-ups open soon'}
+document.getElementById('subOpen').addEventListener('click',()=>{box.showModal();cathCount('subscribe-opened','Subscribe box opened')});
+document.getElementById('subX').addEventListener('click',()=>box.close());
+box.addEventListener('click',e=>{if(e.target===box)box.close()});
+form.addEventListener('submit',e=>{if(!ready){e.preventDefault();return}cathCount('subscribe-sent','Subscribe form sent');setTimeout(()=>box.close(),300)});
+mark();paint();
+}
+</script>
+</body>
+</html>

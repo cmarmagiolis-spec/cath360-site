@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cath360 Quiz Battle</title>
+<meta name="claude:search" content="Cath360 Quiz Battle is a phone-style trivia battle game for interventional cardiologists and fellows. Players pick categories and answer timed multiple-choice questions against practice bots, challenge a colleague by link, or run a group tournament. Bright yellow and teal arcade look, like a mobile quiz duel.">
+<meta name="apple-mobile-web-app-title" content="Cath360 Quiz">
+<meta name="theme-color" content="#ffd60a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, cheerful arcade quiz; every question is real cath-lab knowledge (Cath360 Quiz Battle)
+   IDEA: a phone trivia battle housing: yellow banner bands over teal stripes
+   PICTURE: the live game itself; 3x3 jelly-blob category grid, 2x2 answer tiles with a stopwatch at the centre
+   COLOUR and TYPE: banner yellow #ffd60a, lagoon teal #3cc6cf, ink #1b1b1f; Lilita One outlined titles, Nunito body
+   LAYOUT: one phone-width column (max 460px) centred; bands full width inside it */
+:root{color-scheme:light dark;--page:light-dark(#1d8f98,#0c3a3f);--y:#ffd60a;--y2:#ffe866;--t1:#3cc6cf;--t2:#31b3bd;--ink:#1b1b1f;--paper:#fffdf3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page) radial-gradient(circle at 20% 0,rgba(255,255,255,.18),transparent 60%);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+#app{max-width:460px;margin:0 auto;min-height:100vh;background:repeating-linear-gradient(180deg,var(--t1) 0 34px,var(--t2) 34px 68px);box-shadow:0 0 0 3px var(--ink),0 20px 60px rgba(0,0,0,.35);padding-bottom:28px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ttl,.logo{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;letter-spacing:.5px;color:#fff;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;text-shadow:2px 3px 0 var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--y);border-bottom:4px solid var(--ink);display:grid;grid-template-columns:52px 1fr 52px;align-items:center;padding:8px 8px 6px}
+.logo{font-size:38px;line-height:1;text-align:center;color:var(--y2);-webkit-text-stroke:2px var(--ink);text-shadow:3px 3px 0 var(--ink)}
+.sub{display:block;font:800 11px/1.2 Nunito;color:#2a7d13;-webkit-text-stroke:0;text-shadow:none;margin-top:2px}
+.ib{width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font:900 22px/1 Nunito;box-shadow:2px 2px 0 var(--ink)}
+.band{background:var(--y);border-block:3px solid var(--ink);margin:16px 0 0;padding:6px 14px;text-align:center}
+.band .ttl{font-size:24px;margin:0}
+.panel{background:var(--y);border:3px solid var(--ink);border-radius:14px;margin:14px 14px 0;padding:12px 14px;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
+.stats h2{margin:0;text-align:center;font-size:28px}
+.lvl{text-align:center;font-weight:900;font-size:17px}
+.meter{height:12px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:#3bb54a}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;text-align:center;font-size:13px}
+.kv b{display:block;font:900 20px/1.1 Nunito}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 14px 0}
+.btn{background:var(--y);border:3px solid var(--ink);border-radius:12px;padding:12px 10px;min-height:52px;box-shadow:3px 4px 0 var(--ink);font-family:"Lilita One";font-size:22px;color:#fff;-webkit-text-stroke:1.2px var(--ink);paint-order:stroke fill;text-shadow:2px 2px 0 var(--ink);transition:transform .08s}
+.btn:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.big{display:block;width:calc(100% - 28px);margin:14px 14px 0;font-size:28px;background:#3bb54a}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 14px 0}
+.tabs button{background:#fff3a8;border:3px solid var(--ink);border-radius:10px 10px 0 0;padding:8px 4px;font-weight:900;min-height:44px}
+.tabs button.on{background:var(--y)}
+.board{margin:0 14px;background:#e9fbfc;border:3px solid var(--ink);border-radius:0 0 12px 12px;overflow:hidden}
+.row{display:grid;grid-template-columns:30px 40px 1fr auto;gap:8px;align-items:center;padding:7px 10px;border-top:2px solid #b5e9ec;font-size:15px}
+.row:first-child{border-top:0}.row.me{background:#fff3a8}
+.row .pts{font-weight:900;white-space:nowrap}
+.av{width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font:900 14px/1 Nunito;color:#fff;background:var(--c,#555);flex:none}
+.note{font-size:13px;color:#063a3e;text-align:center;margin:10px 18px 0}
+/* opponents */
+.opp{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:12px;margin:10px 14px 0;padding:8px 10px;box-shadow:2px 3px 0 rgba(0,0,0,.3);width:calc(100% - 28px);text-align:left;min-height:62px}
+.opp small{display:block;font-weight:700;color:#4a4a55}
+.go{width:40px;height:40px;border-radius:50%;background:var(--y);border:3px solid var(--ink);display:grid;place-items:center;font-weight:900}
+/* blobs */
+.grid9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 9px;padding:18px 10px 4px}
+.blob{position:relative;aspect-ratio:1/.92;border:3px solid var(--ink);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.6) 0 12%,transparent 34%),var(--c);box-shadow:inset -6px -8px 0 rgba(0,0,0,.18),3px 4px 0 rgba(0,0,0,.35);display:grid;place-items:center;padding:4px;text-align:center;font:400 clamp(17px,4.9vw,21px)/1.05 "Lilita One",Nunito;color:#fff;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill;text-shadow:1px 2px 0 var(--ink);transition:transform .12s}
+.blob:nth-child(3n+1){border-radius:56% 44% 52% 48%/48% 56% 44% 52%}
+.blob:nth-child(3n+2){border-radius:46% 54% 44% 56%/56% 46% 54% 44%}
+.blob:nth-child(3n){border-radius:52% 48% 58% 42%/44% 52% 48% 56%}
+.blob.lw{font-size:clamp(13px,3.9vw,18px);letter-spacing:-.2px}
+.blob{overflow-wrap:anywhere;hyphens:auto}
+.blob.sel{transform:scale(1.08) rotate(-3deg);outline:4px solid #fff;outline-offset:2px}
+.blob.dim{opacity:.35}
+.blob .tag{position:absolute;top:-10px;right:-6px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:1px 6px;font:900 11px/1.3 Nunito;color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
+/* play */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:12px 14px 0;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 10px}
+.side{display:flex;gap:8px;align-items:center}.side.r{flex-direction:row-reverse;text-align:right}
+.side b{display:block;font-size:14px;line-height:1.1}.side span{font:900 20px/1 Nunito}
+.vsx{font:400 22px "Lilita One";color:#e8384f}
+.pips{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:8px 14px 0}
+.pips i{height:8px;border-radius:4px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.4)}
+.pips i.ok{background:#3bb54a}.pips i.no{background:#e8384f}.pips i.cur{background:var(--y)}
+.pips.p2 i{height:6px}
+.cat{margin:12px 14px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--c);border:3px solid var(--ink);border-radius:12px;padding:6px 12px;color:#fff;font:400 22px "Lilita One";-webkit-text-stroke:.8px var(--ink);paint-order:stroke fill}
+.cat small{font:900 14px Nunito;-webkit-text-stroke:0}
+.qcard{margin:10px 14px 0;background:var(--y);border:3px solid var(--ink);border-radius:14px;padding:16px;min-height:120px;display:grid;place-items:center;text-align:center;font:800 18px/1.35 Nunito;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
+.ans{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 14px 0}
+.a{background:#fff;border:3px solid var(--ink);border-radius:12px;min-height:96px;padding:12px;font:800 15px/1.25 Nunito;box-shadow:2px 3px 0 rgba(0,0,0,.35);text-align:center;display:grid;place-items:center}
+.a:nth-child(odd){padding-right:30px}.a:nth-child(even){padding-left:30px}
+.a.long{font-size:13.5px;line-height:1.2}
+.a.ok{background:#3bb54a;color:#fff}.a.no{background:#e8384f;color:#fff}.a.mute{opacity:.6}
+.watch{position:absolute;left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;border:4px solid var(--ink);background:conic-gradient(#e8384f calc(var(--p,0)*1turn),#2ec4b6 0);display:grid;place-items:center;pointer-events:none;box-shadow:2px 3px 0 rgba(0,0,0,.35)}
+.watch::before{content:"";position:absolute;top:-11px;width:14px;height:9px;background:var(--ink);border-radius:3px}
+.watch b{width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font:900 15px/1 Nunito}
+.opptick{margin:12px 14px 0;text-align:center;font-weight:900;color:#06363a;min-height:24px}
+/* result & review */
+.res{text-align:center}.res h2{font-size:44px;margin:4px 0}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.score div{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px}
+.score b{display:block;font:900 30px/1 Nunito}
+.rev{margin:10px 14px 0;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 12px}
+.rev summary{cursor:pointer;font-weight:800;list-style:none;display:grid;grid-template-columns:26px 1fr;gap:6px}
+.rev summary::-webkit-details-marker{display:none}
+.rev p{margin:8px 0 0;font-size:15px}
+.chip{display:inline-block;background:var(--c);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:1px 7px;font:900 13px/1.6 Nunito;margin-right:4px}
+.srcl{font-size:13px;color:#555;margin-top:6px}
+.mk{font:900 18px/1.2 Nunito}.mk.ok{color:#2a9a37}.mk.no{color:#d22c43}
+/* topics */
+.tp{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:12px;margin:10px 14px 0;padding:8px 10px}
+.dot{width:32px;height:32px;border-radius:46% 54% 50% 50%;background:var(--c);border:3px solid var(--ink)}
+.tp .meter{margin:4px 0 0;height:9px}
+.tp b{font-size:18px}
+.tp small{font-weight:700;color:#4a4a55}
+.mini{background:var(--y);border:3px solid var(--ink);border-radius:10px;padding:8px 12px;font-weight:900;min-height:44px;box-shadow:2px 2px 0 var(--ink)}
+.foot{font-size:12.5px;color:#073e43;text-align:center;margin:18px 20px 0}
+.link{text-decoration:underline;font-weight:800;color:#073e43;min-height:44px;padding:0 10px}
+@media (prefers-reduced-motion:reduce){.blob,.btn{transition:none}}
+@media (max-width:380px){.logo{font-size:32px}.a{font-size:14px;min-height:88px}.qcard{font-size:16.5px}}
+.by{display:block;margin:10px auto 0;background:none;border:0;font:800 14px Nunito;color:#063a3e;text-decoration:none;text-underline-offset:3px;min-height:32px;padding:0 16px}
+.about{text-align:center}
+.mepic{width:128px;height:128px;border-radius:50%;border:4px solid var(--ink);object-fit:cover;display:grid;place-items:center;margin:4px auto 8px;background:#e8384f;color:#fff;font:400 42px "Lilita One";-webkit-text-stroke:1px var(--ink);box-shadow:3px 4px 0 rgba(0,0,0,.35)}
+.about h3{margin:4px 0 2px;font:900 20px Nunito}
+.about p{margin:4px 0;font-size:15px}
+.lk{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:12px;margin:10px 14px 0;padding:12px 14px;min-height:56px;box-shadow:2px 3px 0 rgba(0,0,0,.3);color:var(--ink);text-decoration:none;font-weight:900}
+.lk small{display:block;font-weight:700;color:#4a4a52}
+.lk.nl{background:#3bb54a;color:#fff}.lk.nl small{color:#eafff0}
+.shr{display:none;margin:10px 14px 0;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px;font-size:14px;text-align:center}
+.shr input{width:100%;font:700 14px Nunito;padding:8px;border:2px solid var(--ink);border-radius:8px;margin-top:6px}
+/* name, invites, tournaments */
+.form{display:grid;gap:10px}
+.form label{font-weight:900;font-size:15px}
+.form input,.form select{width:100%;font:700 16px Nunito;padding:10px 12px;border:3px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+.sharebox{margin:14px 14px 0;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:12px;box-shadow:3px 4px 0 rgba(0,0,0,.3)}
+.sharebox h3{margin:0 0 4px;font:900 18px Nunito}
+.sharebox p{margin:0 0 8px;font-size:14px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sgrid a,.sgrid button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border:3px solid var(--ink);border-radius:10px;background:var(--y);font-weight:900;color:var(--ink);text-decoration:none;box-shadow:2px 2px 0 var(--ink)}
+.sgrid .wide{grid-column:1/-1;background:#3bb54a;color:#fff}
+.linkbox{width:100%;margin-top:8px;font:700 13px Nunito;padding:8px;border:2px dashed var(--ink);border-radius:8px;background:#fffdf3;color:var(--ink)}
+.small{font-size:12.5px;color:#4a4a55;margin-top:6px}
+.st{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-top:2px solid #b5e9ec;background:#fff}
+.st:first-child{border-top:0}.st.me{background:#fff3a8}.st b{font-size:18px}
+.stand{margin:10px 14px 0;border:3px solid var(--ink);border-radius:12px;overflow:hidden}
+.btn.blue{background:#2f7de1}.btn.red{background:#e8384f}
+.pl{display:grid;grid-template-columns:1fr 48px;gap:8px}
+.x{border:3px solid var(--ink);border-radius:10px;background:#fff;font-weight:900;min-height:48px}
+</style>
+<style>@media(min-width:1100px) and (min-height:700px){body{zoom:1.3}}</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script>
+{
+// ===== Settings: change these for the Cath360 website or the iPhone app =====
+const CFG={
+ app:'Cath360 Quiz Battle',
+ questions:'questions.json',  // all questions and categories live in this file
+ publicUrl:'',                // the game's address on cath360 (e.g. https://cath360.com/quiz/). Empty: use this page's own address
+ claudeUrl:'https://claude.ai/artifact/6n1546L4wdD5YL1FUdh2Nm'
+};
+let CATS=[
+ {id:'cx',n:'Complications',c:'#e0218a'},{id:'gl',n:'Guidelines',c:'#2459d6'},{id:'top',n:'Top 3',c:'#f2b705'},
+ {id:'tr',n:'Clinical Trials',c:'#20b2a6'},{id:'new',n:"What's New",c:'#ff7a1a'},{id:'his',n:'History',c:'#8a5a2b'},
+ {id:'shd',n:'Structural Heart',c:'#8e44ad'},{id:'shk',n:'Shock',c:'#e8384f'},{id:'saf',n:'Safety',c:'#3bb54a'}];
+let CM=Object.fromEntries(CATS.map(c=>[c.id,c]));
+// Q rows: [category, question, [correct, wrong, wrong, wrong], explanation, id, source]
+const Q=[],QI={};let bankErr=false;
+const ready=fetch(CFG.questions).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ if(Array.isArray(d.categories)&&d.categories.length){CATS=d.categories.map(c=>({id:String(c.id),n:String(c.name),c:/^#[0-9a-f]{3,8}$/i.test(c.color)?c.color:'#555'}));CM=Object.fromEntries(CATS.map(c=>[c.id,c]))}
+ for(const q of d.questions||[]){if(!q||!CM[q.cat]||!q.answer||!Array.isArray(q.wrong)||q.wrong.length<3)continue;const id=String(q.id||'').replace(/[^A-Za-z0-9]/g,'');const r=[q.cat,String(q.q),[String(q.answer),...q.wrong.slice(0,3).map(String)],String(q.explain||''),id,String(q.src||'')];Q.push(r);if(id)QI[id]=r}
+}).catch(()=>{bankErr=true});
+const BOTS=[
+ {n:'Dr. Radial First',lv:8,acc:.5,c:'#ff7a1a'},
+ {n:'KissingBalloon',lv:15,acc:.6,c:'#20b2a6'},
+ {n:'FFR_0.80',lv:22,acc:.66,c:'#e8384f'},
+ {n:'RotaQueen',lv:30,acc:.72,c:'#8e44ad'},
+ {n:'Dr. DK-Crush',lv:41,acc:.78,c:'#2459d6'},
+ {n:'CTO Sensei',lv:58,acc:.86,c:'#1b1b1f'}];
+const SECS=20,K='cathdom.v1',PER=250;
+const def=()=>({pts:0,games:0,wins:0,correct:0,seen:0,high:0,cat:{},log:{},name:'You'});
+let S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S=def()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>ymd(new Date());
+const lvl=p=>Math.min(99,1+Math.floor(p/PER));
+const ini=n=>String(n).replace(/^Dr\. /,'').replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+|(?=[A-Z])/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+let T=null,G=null,pickSel=[],opp=null,tab='all',P=null,TN=null,afterName=null;
+const named=()=>S.name&&S.name!='You';
+
+// ===== Creator details =====
+const ME={
+ name:'Dr. Konstantinos Marmagkiolis',short:'Dr. Marmagkiolis',
+ creds:'MD, MBA, FACC, FSCAI',
+ bio:['Interventional & structural cardiologist at Tampa Heart & Vascular Associates.','Collaborative Associate Professor of Cardiology, USF · Founder of INOCS · 150+ publications.'],
+ photo:'me.jpg',
+ links:[
+  {k:'site',t:'My website',s:'Cases, talks and publications',u:''},
+  {k:'li',t:'LinkedIn',s:'Follow for trial updates and new questions',u:'https://www.linkedin.com/in/kostas-marmagkiolis'},
+  {k:'thva',t:'Tampa Heart & Vascular Associates',s:'My practice: appointments and referrals · 813-873-0000',u:'https://tampa-heart.com/k-marmagkiolis/'},
+  {k:'eicc',t:'EICC conference, Greece',s:'I co-direct the European Endovascular & Interventional Cardiology Conference',u:'https://eicc-greece.com/'},
+ ],
+ newsletter:'',
+};
+const SISTER={n:'CardioDom',s:'The general cardiology quiz battle',u:'https://claude.ai/artifact/KpgTp5jFvVnhh1wuVHVCh9'};
+const inClaude=/claude/i.test(location.hostname)||location.origin=='null';
+const BASE=()=>CFG.publicUrl||(inClaude?CFG.claudeUrl:location.href.split('#')[0]);
+
+// ===== Link codes (letters, digits and hyphens only, so they survive any link) =====
+const hx=s=>[...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const unhx=h=>{try{if(!/^([0-9a-f]{2})+$/i.test(h))return '?';return new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))))}catch(e){return '?'}};
+const cleanName=s=>String(s||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,18);
+const mask=a=>a.reduce((m,x,i)=>m+(x.ok?2**i:0),0).toString(36);
+const unmask=(s,n)=>{const v=parseInt(s,36)||0;return [...Array(n)].map((_,i)=>Math.floor(v/2**i)%2==1)};
+const tenths=a=>Math.round(a.reduce((s,x)=>s+x.t,0)*10);
+const linkFor=code=>BASE()+'#'+code;
+function rowsFrom(ids){return ids.map(i=>QI[i]).filter(Boolean)}
+function pickRows(n){ // balanced: 2 questions from each of n/2 random categories
+ const cats=shuf(CATS.map(c=>c.id).filter(id=>Q.filter(q=>q[0]==id&&q[4]).length>=2)).slice(0,n/2);
+ return shuf(cats).flatMap(id=>shuf(Q.filter(q=>q[0]==id&&q[4])).slice(0,2));
+}
+function parseHash(){
+ const h=decodeURIComponent((location.hash||'').slice(1));if(!h)return null;const p=h.split('-');
+ try{
+  if(p[0]=='c'&&p[1]=='1'){return{k:'c',n:cleanName(unhx(p[2])),ok:+p[3],t:+p[4],m:p[5],ids:p.slice(6)}}
+  if(p[0]=='r'&&p[1]=='1'){return{k:'r',a:{n:cleanName(unhx(p[2])),ok:+p[3],t:+p[4],m:p[5]},b:{n:cleanName(unhx(p[6])),ok:+p[7],t:+p[8],m:p[9]},ids:p.slice(10)}}
+  if(p[0]=='t'&&p[1]=='1'){const nm=cleanName(unhx(p[2])),end=p[3],c=+p[4],ids=p.slice(5,5+c),rest=p.slice(5+c),ent=[];for(let i=0;i+2<rest.length;i+=3)ent.push({n:cleanName(unhx(rest[i])),ok:+rest[i+1],t:+rest[i+2]});return{k:'t',name:nm,end,ids,ent}}
+ }catch(e){}
+ return null;
+}
+const clearHash=()=>{try{if(location.hash)history.replaceState(null,'',location.href.split('#')[0])}catch(e){}};
+const tCode=t=>['t','1',hx(t.name),t.end||'0',t.ids.length,...t.ids,...t.ent.slice(0,30).flatMap(e=>[hx(e.n),e.ok,e.t])].join('-');
+const fmtEnd=e=>e&&e!='0'?`${e.slice(4,6)}/${e.slice(6,8)}/${e.slice(0,4)}`:'';
+const ended=e=>e&&e!='0'&&today().replace(/-/g,'')>e;
+const better=(a,b)=>a.ok!=b.ok?b.ok-a.ok:a.t-b.t;
+
+function sharebox(title,blurb,text,url){
+ const full=text+' '+url,enc=encodeURIComponent;
+ return `<section class="sharebox"><h3>${esc(title)}</h3><p>${esc(blurb)}</p>
+ <div class="sgrid">
+  <a href="sms:?&body=${enc(full)}">💬 Text</a>
+  <a href="mailto:?subject=${enc(CFG.app)}&body=${enc(full)}">✉️ Email</a>
+  <a href="https://wa.me/?text=${enc(full)}" target="_blank" rel="noopener">WhatsApp</a>
+  <button data-act="copy" data-v="${esc(full)}">Copy link</button>
+  ${navigator.share?`<button class="wide" data-act="nshare" data-v="${esc(text)}" data-u="${esc(url)}">Share…</button>`:''}
+ </div>
+ <input class="linkbox" readonly value="${esc(url)}" aria-label="Link" onfocus="this.select()">
+ <p class="small" id="cpmsg">If Text or Email doesn't open, tap Copy link and paste it into any message.</p></section>`;
+}
+async function copy(b,txt){let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}const m=app.querySelector('#cpmsg');if(m)m.textContent=ok?'Copied. Paste it into a text, email or group chat.':'Select the link above and copy it.';if(ok)b.textContent='Copied ✓'}
+
+function about(){
+ const L=ME.links.filter(l=>l.u);
+ show(head(true)+`<div class="band"><h2 class="ttl">About</h2></div>
+ <section class="panel about">${ME.photo?`<img class="mepic" src="${esc(ME.photo)}" alt="${esc(ME.name)}">`:`<div class="mepic" aria-hidden="true">${ini(ME.name)}</div>`}
+ <h3>${esc(ME.name)}</h3><div style="font-size:13px;font-weight:800">${esc(ME.creds)}</div>
+ ${ME.bio.map(b=>`<p>${esc(b)}</p>`).join('')}</section>
+ <section class="panel about"><h3>Created by</h3><p><b>Questions:</b> Kostas Marmagkiolis</p><p><b>Concept and design:</b> Apostolos Marmagkiolis, Christos Marmagkiolis, Maria Marmagkioli</p></section>
+ ${ME.newsletter?`<a class="lk nl" href="${esc(ME.newsletter)}" target="_blank" rel="noopener"><span>Get the monthly Cath Lab Digest<small>New trials, Cath360 questions and cases by email</small></span><span>→</span></a>`:''}
+ ${L.map(l=>`<a class="lk" href="${esc(l.u)}" target="_blank" rel="noopener"><span>${esc(l.t)}<small>${esc(l.s)}</small></span><span>→</span></a>`).join('')}
+ ${sharebox('Share Cath360 Quiz Battle','Send the game to colleagues and fellows.','Think you know the cath lab? Play Cath360 Quiz Battle, a free interventional cardiology quiz:',BASE())}
+ <a class="lk" href="${SISTER.u}" target="_blank" rel="noopener"><span>Also play ${SISTER.n}<small>${SISTER.s}</small></span><span>→</span></a>
+ <p class="foot">Cath360 Quiz Battle is a free teaching quiz for interventional cardiologists and fellows. It is not clinical guidance. Spotted an error? Tell me on LinkedIn.</p>`);
+}
+function head(back){return `<header>${back?'<button class="ib" data-act="home" aria-label="Back to home">←</button>':'<span></span>'}<div class="logo">CATH360<span class="sub">Quiz Battle</span></div><button class="ib" data-act="topics" aria-label="Topics and stats">★</button></header>`}
+function show(h){clearInterval(T);app.innerHTML=h;window.scrollTo(0,0)}
+function loading(){show(head(true)+`<section class="panel" style="text-align:center"><h2 class="ttl">${bankErr?'Questions unavailable':'Loading questions…'}</h2>${bankErr?'<p>The question file could not be loaded. Check your connection and reopen the game.</p>':''}</section>`)}
+async function need(fn){if(!Q.length){loading();await ready}if(!Q.length){loading();return}fn()}
+
+function askName(next,why){
+ afterName=next;
+ show(head(true)+`<div class="band"><h2 class="ttl">Your name</h2></div>
+ <form class="panel form" id="nf"><label for="nm">${esc(why||'Your name appears on challenges and tournament standings.')}</label>
+ <input id="nm" maxlength="18" autocomplete="nickname" placeholder="e.g. Dr. Smith" value="${named()?esc(S.name):''}">
+ <button class="btn" type="submit" style="font-size:20px">Continue</button></form>`);
+ const f=app.querySelector('#nf');f.addEventListener('submit',e=>{e.preventDefault();const v=cleanName(f.nm.value);if(!v){f.nm.focus();return}S.name=v;save();const n=afterName;afterName=null;n&&n()});
+ setTimeout(()=>app.querySelector('#nm')?.focus(),50);
+}
+const withName=(fn,why)=>named()?fn():askName(fn,why);
+
+function home(){
+ const L=lvl(S.pts),into=S.pts%PER,avg=S.games?(S.correct/S.games).toFixed(1):'–';
+ show(head(false)+`
+ <section class="panel stats"><h2 class="ttl">Statistics</h2>
+  <div class="lvl">Level ${L} / 99 · ${S.pts} pts</div>
+  <div class="meter" role="progressbar" aria-valuenow="${into}" aria-valuemax="${PER}"><i style="width:${L>=99?100:into/PER*100}%"></i></div>
+  <div class="lvl" style="font-size:14px">${L>=99?'Max level reached':`Next level in ${PER-into} pts`}</div>
+  <div class="kv"><div><b>${S.games}</b>Games</div><div><b>${S.wins}</b>Wins</div><div><b>${avg}</b>Avg /8</div><div><b>${S.high}</b>Best pts</div></div>
+ </section>
+ <button class="btn big" data-act="rand">Start new game</button>
+ <div class="two"><button class="btn blue" data-act="chal">Challenge a friend</button><button class="btn red" data-act="tour">Tournament</button></div>
+ <div class="two"><button class="btn" data-act="topics">Topics</button><button class="btn" data-act="opps">Opponents</button></div>
+ <div class="two"><button class="btn" data-act="sharegame">Share</button><button class="btn" data-act="about">About</button></div>
+ <div class="band"><h2 class="ttl">Top 10</h2></div>
+ <div class="tabs" role="tablist">${[['today','Today'],['week','This week'],['all','All-time']].map(([k,l])=>`<button role="tab" aria-selected="${tab==k}" class="${tab==k?'on':''}" data-act="tab" data-v="${k}">${l}</button>`).join('')}</div>
+ <div class="board">${board()}</div>
+ <p class="note">The league is you against six practice bots of rising skill. Challenge a friend or start a tournament to play real people.</p>
+ <button class="by" data-act="about"><u>Created by</u><br><span style="font-weight:700">Questions by Kostas Marmagkiolis<br>Concept and design by Apostolos Marmagkiolis, Christos Marmagkiolis, Maria Marmagkioli</span></button>
+ <p class="foot">A teaching quiz, not clinical guidance. What's New: 2026 RCTs from ACC.26, ESC 2026, TCT 2026 and major journals, with their conclusions. Top 3: spot the one that is not in the top 3.</p>`);
+}
+function hash(s){let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h}
+function board(){
+ const d=today(),wk=[...Array(7)].map((_,i)=>ymd(new Date(Date.now()-i*864e5)));
+ const mine=tab=='all'?S.pts:tab=='today'?(S.log[d]||0):wk.reduce((a,k)=>a+(S.log[k]||0),0);
+ const rows=BOTS.map(b=>{const base=b.lv*PER+hash(b.n)%PER;const v=tab=='all'?base:tab=='today'?Math.round(b.acc*40*(1+hash(b.n+d)%6)):Math.round(b.acc*40*(8+hash(b.n+wk[6])%25));return{n:b.n,c:b.c,lv:b.lv,p:v}});
+ rows.push({n:named()?S.name:'You',c:'#3bb54a',lv:lvl(S.pts),p:mine,me:1});
+ rows.sort((a,b)=>b.p-a.p);
+ return rows.slice(0,10).map((r,i)=>`<div class="row${r.me?' me':''}"><b>${i+1}</b><span class="av" style="--c:${r.c}">${esc(ini(r.n))}</span><span>${esc(r.n)} <small>· L${r.lv}</small></span><span class="pts">${r.p} pts</span></div>`).join('');
+}
+function opps(){
+ show(head(true)+`<div class="band"><h2 class="ttl">Choose an opponent</h2></div>
+ <button class="opp" data-act="rand"><span class="av" style="--c:#ffd60a;color:#1b1b1f">?</span><span><b>Random opponent</b><small>Any bot, any level</small></span><span class="go">▶</span></button>
+ ${BOTS.map((b,i)=>`<button class="opp" data-act="opp" data-v="${i}"><span class="av" style="--c:${b.c}">${esc(ini(b.n))}</span><span><b>${esc(b.n)}</b><small>Level ${b.lv} · about ${Math.round(b.acc*100)}% accuracy</small></span><span class="go">▶</span></button>`).join('')}
+ <button class="opp" data-act="chal"><span class="av" style="--c:#2f7de1">+</span><span><b>A real colleague</b><small>Send a challenge by text or email</small></span><span class="go">▶</span></button>`);
+}
+function pick(){
+ show(head(true)+`<div class="band"><h2 class="ttl">Pick 2 categories</h2></div>
+ <div class="vs" style="grid-template-columns:auto 1fr"><span class="av" style="--c:${opp.c}">${esc(ini(opp.n))}</span><span>vs <b>${esc(opp.n)}</b> · L${opp.lv}<br><small>They pick 2 more. 8 questions, ${SECS} s each.</small></span></div>
+ <div class="grid9">${CATS.map(c=>`<button class="blob${/\w{11,}/.test(c.n)?' lw':''}${pickSel.includes(c.id)?' sel':''}" style="--c:${c.c}" data-act="cat" data-v="${c.id}" aria-pressed="${pickSel.includes(c.id)}">${esc(c.n)}</button>`).join('')}</div>
+ <button class="btn big" data-act="reveal" ${pickSel.length<2?'disabled':''}>${pickSel.length<2?`Choose ${2-pickSel.length} more`:'Play!'}</button>`);
+}
+function reveal(){
+ const bp=shuf(CATS.filter(c=>!pickSel.includes(c.id))).slice(0,2).map(c=>c.id);
+ const cats=[pickSel[0],bp[0],pickSel[1],bp[1]];
+ const qs=cats.flatMap(id=>shuf(Q.filter(q=>q[0]==id)).slice(0,2)).map(mkQ);
+ G={mode:'duel',opp,cats,qs,i:0,me:[],bot:[]};
+ show(head(true)+`<div class="band"><h2 class="ttl">Battle topics</h2></div>
+ <div class="grid9">${cats.map((id,k)=>`<div class="blob${/\w{11,}/.test(CM[id].n)?' lw':''}" style="--c:${CM[id].c}"><span class="tag">${k%2?esc(opp.n.split(' ').pop()):'You'}</span>${esc(CM[id].n)}</div>`).join('')}</div>
+ <p class="note">4 rounds × 2 questions. Most correct wins; on a tie, the faster total time wins.</p>
+ <button class="btn big" data-act="start">Start</button>`);
+}
+function mkQ(r){const o=shuf(r[2].map((t,i)=>({t,ok:i==0})));return{cat:r[0],q:r[1],o,k:o.findIndex(x=>x.ok),x:r[3],right:r[2][0],src:r[5]||'',id:r[4]}}
+function practice(id){G={mode:'prac',cats:[id],qs:shuf(Q.filter(q=>q[0]==id)).slice(0,8).map(mkQ),i:0,me:[],bot:[]};play()}
+function pips(arr,n,cur,cls){return `<div class="pips ${cls||''}" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${[...Array(n)].map((_,i)=>`<i class="${arr[i]?arr[i].ok?'ok':'no':i==cur?'cur':''}"></i>`).join('')}</div>`}
+function play(){
+ const q=G.qs[G.i],c=CM[q.cat]||{n:q.cat,c:'#555'},n=G.qs.length,vs=G.mode=='duel'||G.mode=='resp',who=G.mode=='pnp'?P.names[P.cur]:'You';
+ const sc=a=>a.filter(x=>x.ok).length;
+ show(head(true)+(vs?`<div class="vs"><div class="side"><span class="av" style="--c:#3bb54a">${esc(ini(named()?S.name:'You'))}</span><div><b>You</b><span id="ms">${sc(G.me)}</span></div></div><span class="vsx">VS</span><div class="side r"><span class="av" style="--c:${G.opp.c}">${esc(ini(G.opp.n))}</span><div><b>${esc(G.opp.n)}</b><span id="os">${sc(G.bot)}</span></div></div></div>`:
+  G.mode=='pnp'||G.mode=='tour'||G.mode=='chal'?`<div class="vs" style="grid-template-columns:auto 1fr"><span class="av" style="--c:#3bb54a">${esc(ini(who=='You'?(named()?S.name:'You'):who))}</span><span><b>${esc(who=='You'?(named()?S.name:'You'):who)}</b> · ${G.mode=='pnp'?`Player ${P.cur+1} of ${P.names.length}`:G.mode=='tour'?esc(TN.name):'Setting the challenge'}</span></div>`:'')+
+ pips(G.me,n,G.i)+(vs?pips(G.bot,n,-1,'p2'):'')+
+ `<div class="cat" style="--c:${c.c}"><span>${esc(c.n)}</span><small>${G.mode=='duel'?`Round ${Math.floor(G.i/2)+1}/4 · `:''}Q ${G.i+1}/${n}</small></div>
+ <div class="qcard">${esc(q.q)}</div>
+ <div class="ans">${q.o.map((o,i)=>`<button class="a${o.t.length>48?' long':''}" data-act="ans" data-v="${i}">${esc(o.t)}</button>`).join('')}<div class="watch" id="w"><b id="ws">${SECS}</b></div></div>
+ <div class="opptick" id="ot"></div>`);
+ const t0=performance.now(),w=document.getElementById('w'),ws=document.getElementById('ws');
+ G.t0=t0;G.lock=false;
+ T=setInterval(()=>{const e=(performance.now()-t0)/1000;w.style.setProperty('--p',Math.min(1,e/SECS));ws.textContent=Math.max(0,Math.ceil(SECS-e));if(e>=SECS)answer(-1)},100);
+}
+function answer(i){
+ if(!G||G.lock)return;G.lock=true;clearInterval(T);
+ const q=G.qs[G.i],t=i<0?SECS:Math.min(SECS,(performance.now()-G.t0)/1000),ok=i==q.k;
+ G.me.push({ok,t,i});
+ [...app.querySelectorAll('.a')].forEach((b,j)=>{b.disabled=true;b.classList.add(j==q.k?'ok':j==i?'no':'mute')});
+ if(G.mode!='pnp'){const st=S.cat[q.cat]||[0,0];st[0]+=ok?1:0;st[1]++;S.cat[q.cat]=st}
+ let msg=ok?'Correct!':i<0?'Time\'s up!':'Not quite.';
+ if(G.mode=='duel'){
+  const a=G.opp.acc+(Math.random()-.5)*.16,bok=Math.random()<a,bt=Math.round((3+Math.random()*(bok?11:15))*10)/10;
+  G.bot.push({ok:bok,t:bt});msg+=` · ${G.opp.n} ${bok?'✓':'✗'} in ${bt}s`;
+ }else if(G.mode=='resp'){const bok=G.script[G.i];G.bot.push({ok:bok,t:0});msg+=` · ${G.opp.n} ${bok?'✓':'✗'}`}
+ if(G.bot.length){document.getElementById('ms').textContent=G.me.filter(x=>x.ok).length;document.getElementById('os').textContent=G.bot.filter(x=>x.ok).length}
+ document.getElementById('ot').textContent=msg;save();
+ setTimeout(()=>{G.i++;G.i<G.qs.length?play():result()},ok?1300:2000);
+}
+function review(){
+ return `<div class="band"><h2 class="ttl">Review</h2></div>`+G.qs.map((q,k)=>{const m=G.me[k],c=CM[q.cat]||{n:q.cat,c:'#555'};return `<details class="rev"${m.ok?'':' open'}><summary><span class="mk ${m.ok?'ok':'no'}">${m.ok?'✓':'✗'}</span><span><span class="chip" style="--c:${c.c}">${esc(c.n)}</span>${esc(q.q)}</span></summary>
+ <p><b>Answer:</b> ${esc(q.right)}${m.ok?'':` · <b>You:</b> ${m.i<0?'no answer':esc(q.o[m.i].t)}`}</p><p>${esc(q.x)}</p>${q.src?`<p class="srcl">Source: ${esc(q.src)}</p>`:''}</details>`}).join('');
+}
+function earn(me,left,bonus){const e=me*10+Math.round(left/4)+(bonus?50:0);S.pts+=e;S.log[today()]=(S.log[today()]||0)+e;S.seen+=G.qs.length;return e}
+function result(){
+ const me=G.me.filter(x=>x.ok).length,mt=G.me.reduce((a,x)=>a+x.t,0),n=G.qs.length;
+ const left=G.me.reduce((a,x)=>a+(x.ok?SECS-x.t:0),0);
+ if(G.mode=='chal')return chalDone(me,mt,left);
+ if(G.mode=='resp')return respDone(me,mt,left);
+ if(G.mode=='tour')return tourDone(me,mt,left);
+ if(G.mode=='pnp')return pnpDone(me,mt);
+ const duel=G.mode=='duel';let win=false,bot=0,btm=0,earned;
+ if(duel){bot=G.bot.filter(x=>x.ok).length;btm=G.bot.reduce((a,x)=>a+x.t,0);win=me>bot||(me==bot&&mt<btm);earned=earn(me,left,win);S.games++;if(win)S.wins++;S.correct+=me;S.high=Math.max(S.high,earned)}
+ else{earned=Math.round((me*10+Math.round(left/4))/2);S.pts+=earned;S.log[today()]=(S.log[today()]||0)+earned;S.seen+=n}
+ save();
+ show(head(true)+`<section class="panel res"><h2 class="ttl">${duel?(win?'Victory!':'Defeat'):'Practice done'}</h2>
+ ${duel?`<div class="score"><div>You<b>${me}/${n}</b>${mt.toFixed(1)} s</div><div>${esc(G.opp.n)}<b>${bot}/${n}</b>${btm.toFixed(1)} s</div></div>${me==bot?'<p>Tie on answers, so speed decided it.</p>':''}`:`<div class="score" style="grid-template-columns:1fr"><div>${esc(CM[G.cats[0]].n)}<b>${me}/${n}</b>${mt.toFixed(1)} s</div></div>`}
+ <p style="font-weight:900;margin:10px 0 0">+${earned} pts · Level ${lvl(S.pts)}</p></section>
+ <div class="two">${duel?`<button class="btn" data-act="again">Rematch</button>`:`<button class="btn" data-act="prac" data-v="${G.cats[0]}">Again</button>`}<button class="btn" data-act="home">Home</button></div>
+ <button class="btn big blue" data-act="chalsame">Challenge a colleague to these 8</button>${review()}`);
+}
+
+// ===== Challenge a friend (one-on-one, by text or email) =====
+function chalStart(rows){withName(()=>need(()=>{rows=rows||pickRows(8);G={mode:'chal',qs:rows.map(mkQ),i:0,me:[],bot:[]};
+ show(head(true)+`<div class="band"><h2 class="ttl">Challenge a friend</h2></div>
+ <section class="panel"><p style="margin:0">You play 8 questions first. Then send the challenge by text or email. Your colleague plays <b>the same 8 questions</b> and you both see who won. No sign-up needed.</p></section>
+ <div class="grid9">${[...new Set(rows.map(r=>r[0]))].map(id=>`<div class="blob${/\w{11,}/.test(CM[id].n)?' lw':''}" style="--c:${CM[id].c}">${esc(CM[id].n)}</div>`).join('')}</div>
+ <button class="btn big" data-act="start">Play my 8</button>`)}),'Your name appears on the challenge your colleague receives.')}
+function chalDone(me,mt,left){
+ const e=earn(me,left,false);S.games++;S.correct+=me;S.high=Math.max(S.high,e);save();
+ const code=['c','1',hx(S.name),me,tenths(G.me),mask(G.me),...G.qs.map(q=>q.id)].join('-');
+ show(head(true)+`<section class="panel res"><h2 class="ttl">Challenge set!</h2>
+ <div class="score" style="grid-template-columns:1fr"><div>Score to beat<b>${me}/${G.qs.length}</b>${mt.toFixed(1)} s</div></div><p style="font-weight:900;margin:10px 0 0">+${e} pts</p></section>
+ ${sharebox('Send your challenge','They play the same 8 questions and the link shows who won.',`${S.name} scored ${me}/8 on ${CFG.app}. Can you beat me? Play the same 8 questions:`,linkFor(code))}
+ <div class="two"><button class="btn" data-act="chal">New challenge</button><button class="btn" data-act="home">Home</button></div>${review()}`);
+}
+function chalOpen(c){
+ const rows=rowsFrom(c.ids);
+ if(rows.length<2){show(head(true)+`<section class="panel"><h2 class="ttl">Challenge expired</h2><p>These questions have been updated since the challenge was sent. Start a new one!</p></section><button class="btn big" data-act="home">Home</button>`);return}
+ show(head(true)+`<div class="band"><h2 class="ttl">You've been challenged!</h2></div>
+ <section class="panel res"><span class="av" style="--c:#2f7de1;margin:0 auto;width:56px;height:56px;font-size:18px">${esc(ini(c.n))}</span>
+ <h2 class="ttl" style="font-size:30px">${esc(c.n)}</h2><div class="score" style="grid-template-columns:1fr"><div>Score to beat<b>${c.ok}/${rows.length}</b>${(c.t/10).toFixed(1)} s</div></div>
+ <p>Same ${rows.length} questions, ${SECS} seconds each. Most correct wins; on a tie, faster total time wins.</p></section>
+ <button class="btn big" data-act="accept">Accept challenge</button>
+ <p class="note">First time here? It's a free interventional cardiology quiz battle. No sign-up.</p>`);
+ app.querySelector('[data-act=accept]').onclick=()=>withName(()=>{G={mode:'resp',ch:c,opp:{n:c.n,c:'#2f7de1'},script:unmask(c.m,rows.length),qs:rows.map(mkQ),i:0,me:[],bot:[]};play()},`${c.n} will see your name with your score.`);
+}
+function verdict(a,b){return a.ok!=b.ok?(a.ok>b.ok?1:-1):(a.t<b.t?1:a.t>b.t?-1:0)}
+function respDone(me,mt,left){
+ const c=G.ch,mine={n:S.name,ok:me,t:tenths(G.me),m:mask(G.me)},v=verdict(mine,c);
+ const e=earn(me,left,v>0);S.games++;if(v>0)S.wins++;S.correct+=me;S.high=Math.max(S.high,e);save();
+ const code=['r','1',hx(c.n),c.ok,c.t,c.m,hx(mine.n),mine.ok,mine.t,mine.m,...G.qs.map(q=>q.id)].join('-');
+ show(head(true)+`<section class="panel res"><h2 class="ttl">${v>0?'You win!':v<0?`${esc(c.n)} wins`:'Dead heat!'}</h2>
+ <div class="score"><div>You<b>${me}/${G.qs.length}</b>${(mine.t/10).toFixed(1)} s</div><div>${esc(c.n)}<b>${c.ok}/${G.qs.length}</b>${(c.t/10).toFixed(1)} s</div></div>
+ ${me==c.ok&&v!=0?'<p>Tie on answers, so speed decided it.</p>':''}<p style="font-weight:900;margin:10px 0 0">+${e} pts</p></section>
+ ${sharebox(`Send your result to ${c.n}`,'They open the link and see the head-to-head.',`${v>0?'I beat you':v<0?'You win this one':"It's a tie"}: ${me}/8 vs your ${c.ok}/8 on ${CFG.app}. See the result:`,linkFor(code))}
+ <div class="two"><button class="btn blue" data-act="chal">Challenge back</button><button class="btn" data-act="home">Home</button></div>${review()}`);
+}
+function resultOpen(r){
+ const n=rowsFrom(r.ids).length||8,v=verdict(r.b,r.a);
+ show(head(true)+`<div class="band"><h2 class="ttl">Challenge result</h2></div>
+ <section class="panel res"><h2 class="ttl">${v>0?`${esc(r.b.n)} wins`:v<0?`${esc(r.a.n)} wins`:'Dead heat!'}</h2>
+ <div class="score"><div>${esc(r.a.n)}<b>${r.a.ok}/${n}</b>${(r.a.t/10).toFixed(1)} s</div><div>${esc(r.b.n)}<b>${r.b.ok}/${n}</b>${(r.b.t/10).toFixed(1)} s</div></div>
+ ${pips(unmask(r.a.m,n).map(ok=>({ok})),n,-1)}${pips(unmask(r.b.m,n).map(ok=>({ok})),n,-1,'p2')}</section>
+ <div class="two"><button class="btn blue" data-act="chal">Rematch</button><button class="btn" data-act="home">Home</button></div>`);
+}
+
+// ===== Tournaments =====
+function tourMenu(){need(()=>show(head(true)+`<div class="band"><h2 class="ttl">Tournament</h2></div>
+ <button class="opp" data-act="pnpset"><span class="av" style="--c:#e8384f">2+</span><span><b>Play together on this device</b><small>2–8 players take turns on one phone or tablet: teaching rounds, fellows' nights, conference booths</small></span><span class="go">▶</span></button>
+ <button class="opp" data-act="grpset"><span class="av" style="--c:#2f7de1">🏆</span><span><b>Group tournament by link</b><small>Everyone plays the same questions on their own phone; standings travel with the link in your group chat</small></span><span class="go">▶</span></button>`))}
+function pnpSet(names){
+ names=names||P?.names||[named()?S.name:'',''];
+ show(head(true)+`<div class="band"><h2 class="ttl">Players</h2></div>
+ <form class="panel form" id="pf">${names.map((v,i)=>`<label for="p${i}">Player ${i+1}</label><div class="pl"><input id="p${i}" maxlength="18" value="${esc(v)}" placeholder="Name">${i>1?`<button type="button" class="x" data-act="pnpdel" data-v="${i}" aria-label="Remove player ${i+1}">✕</button>`:'<span></span>'}</div>`).join('')}
+ ${names.length<8?'<button type="button" class="mini" data-act="pnpadd">+ Add player</button>':''}
+ <label for="pn">Questions per player</label><select id="pn"><option value="8">8 questions</option><option value="16">16 questions</option></select>
+ <button class="btn" type="submit" style="font-size:20px">Start tournament</button></form>
+ <p class="note">Everyone answers the same questions. Most correct wins; ties go to the faster total time.</p>`);
+ const f=app.querySelector('#pf');
+ f.addEventListener('submit',e=>{e.preventDefault();const ns=[...f.querySelectorAll('input')].map(i=>cleanName(i.value)).filter(Boolean);if(ns.length<2){app.querySelector('.note').textContent='Add at least 2 players.';return}
+  P={names:ns,rows:pickRows(+f.pn.value),cur:0,res:[]};pnpPass()});
+}
+const pnpNames=()=>[...app.querySelectorAll('#pf input')].map(i=>i.value);
+function pnpPass(){
+ const nm=P.names[P.cur];
+ show(head(true)+`<div class="band"><h2 class="ttl">Pass the phone</h2></div>
+ <section class="panel res"><span class="av" style="--c:#e8384f;margin:0 auto;width:56px;height:56px;font-size:18px">${esc(ini(nm))}</span><h2 class="ttl" style="font-size:32px">${esc(nm)}</h2>
+ <p>Player ${P.cur+1} of ${P.names.length} · ${P.rows.length} questions${P.cur?' · scores stay hidden until the end':''}</p></section>
+ <button class="btn big" data-act="pnpgo">I'm ready</button>`);
+}
+function pnpDone(me,mt){
+ P.res.push({n:P.names[P.cur],ok:me,t:Math.round(mt*10),me:G.me});P.cur++;
+ if(P.cur<P.names.length){pnpPass();return}
+ const st=P.res.slice().sort(better);const medal=['🥇','🥈','🥉'];
+ show(head(true)+`<div class="band"><h2 class="ttl">Final standings</h2></div>
+ <section class="panel res"><h2 class="ttl">${esc(st[0].n)} wins!</h2></section>
+ <div class="stand">${st.map((e,i)=>`<div class="st"><b>${medal[i]||i+1}</b><span>${esc(e.n)}</span><span class="pts">${e.ok}/${P.rows.length} · ${(e.t/10).toFixed(1)} s</span></div>`).join('')}</div>
+ <div class="two"><button class="btn red" data-act="pnprematch">Rematch</button><button class="btn" data-act="home">Home</button></div>${review()}`);
+}
+function grpSet(){withName(()=>{
+ show(head(true)+`<div class="band"><h2 class="ttl">Group tournament</h2></div>
+ <form class="panel form" id="gf"><label for="gt">Tournament name</label><input id="gt" maxlength="30" value="Cath360 Cup" placeholder="e.g. Fellows vs Attendings">
+ <label for="gn">Questions</label><select id="gn"><option value="8">8 questions</option><option value="16">16 questions</option></select>
+ <label for="ge">Last day to play (optional)</label><input id="ge" type="date" min="${today()}">
+ <button class="btn" type="submit" style="font-size:20px">Create and play first</button></form>
+ <section class="panel"><p style="margin:0"><b>How it works:</b> you play first, then post the link in your group chat or email it. Each player plays the same questions and posts the updated link back. The standings live inside the link, so <b>always open the newest link</b> in the chat.</p></section>`);
+ const f=app.querySelector('#gf');f.addEventListener('submit',e=>{e.preventDefault();const name=cleanName(f.gt.value).slice(0,30)||'Cath360 Cup';
+  TN={name,end:f.ge.value?f.ge.value.replace(/-/g,''):'0',ids:pickRows(+f.gn.value).map(r=>r[4]),ent:[]};tourPlay()});
+},'Your name appears in the tournament standings.')}
+function tourPlay(){need(()=>{const rows=rowsFrom(TN.ids);G={mode:'tour',qs:rows.map(mkQ),i:0,me:[],bot:[]};play()})}
+function standings(t,meName){const st=t.ent.slice().sort(better),n=t.ids.length,medal=['🥇','🥈','🥉'];
+ return st.length?`<div class="stand">${st.map((e,i)=>`<div class="st${e.n==meName?' me':''}"><b>${medal[i]||i+1}</b><span>${esc(e.n)}</span><span class="pts">${e.ok}/${n} · ${(e.t/10).toFixed(1)} s</span></div>`).join('')}</div>`:'<p class="note">No scores yet. Be the first!</p>'}
+function tourOpen(t){
+ TN=t;const rows=rowsFrom(t.ids),over=ended(t.end);
+ if(rows.length<2){show(head(true)+`<section class="panel"><h2 class="ttl">Tournament unavailable</h2><p>The questions have been updated since this tournament started.</p></section><button class="btn big" data-act="home">Home</button>`);return}
+ const played=named()&&t.ent.some(e=>e.n==S.name);
+ show(head(true)+`<div class="band"><h2 class="ttl">${esc(t.name)}</h2></div>
+ <section class="panel res"><p style="margin:0;font-weight:900">${rows.length} questions · ${t.ent.length} player${t.ent.length==1?'':'s'} so far${t.end!='0'?` · ${over?'ended':'open until'} ${fmtEnd(t.end)}`:''}</p></section>
+ ${standings(t,S.name)}
+ ${over?'<p class="note">This tournament has ended. Final standings above.</p>':`<button class="btn big red" data-act="tourgo">${played?'Play again (best score counts)':'Play now'}</button>`}
+ <p class="note">Make sure this is the newest link posted in your group, so your score joins everyone's.</p>
+ <button class="btn big" data-act="home" style="background:var(--y)">Home</button>`);
+}
+function tourDone(me,mt,left){
+ const e=earn(me,left,false);S.games++;S.correct+=me;S.high=Math.max(S.high,e);save();
+ const mine={n:S.name,ok:me,t:tenths(G.me)},old=TN.ent.find(x=>x.n==mine.n);
+ if(!old)TN.ent.push(mine);else if(better(mine,old)<0){old.ok=mine.ok;old.t=mine.t}
+ TN.ent=TN.ent.sort(better).slice(0,30);const rank=TN.ent.findIndex(x=>x.n==mine.n)+1;
+ show(head(true)+`<div class="band"><h2 class="ttl">${esc(TN.name)}</h2></div>
+ <section class="panel res"><h2 class="ttl">${me}/${TN.ids.length}</h2><p style="margin:0;font-weight:900">${(mine.t/10).toFixed(1)} s · ${rank?`#${rank} of ${TN.ent.length}`:''} · +${e} pts</p></section>
+ ${sharebox('Post the updated standings','Send this link back to the group so the next player sees your score.',`${S.name} scored ${me}/${TN.ids.length} in "${TN.name}" on ${CFG.app}. Your turn, standings inside:`,linkFor(tCode(TN)))}
+ ${standings(TN,S.name)}
+ <div class="two"><button class="btn" data-act="tour">Tournaments</button><button class="btn" data-act="home">Home</button></div>${review()}`);
+}
+
+function topics(){need(()=>
+ show(head(true)+`<div class="band"><h2 class="ttl">Topics</h2></div>
+ <p class="note">Your accuracy by category. Practice runs 8 timed questions on one topic for half points.</p>
+ ${CATS.map(c=>{const s=S.cat[c.id]||[0,0],p=s[1]?Math.round(s[0]/s[1]*100):0;return `<div class="tp"><span class="dot" style="--c:${c.c}"></span><div><b>${esc(c.n)}</b><div class="meter"><i style="width:${p}%;background:${c.c}"></i></div><small>${s[1]?`${p}% · ${s[0]}/${s[1]} correct`:'Not played yet'} · ${Q.filter(q=>q[0]==c.id).length} questions</small></div><button class="mini" data-act="prac" data-v="${c.id}">Practice</button></div>`}).join('')}
+ <section class="panel form" style="margin-top:14px"><label>Your name: ${esc(named()?S.name:'not set')}</label><button class="mini" data-act="rename">Change name</button></section>
+ <p class="foot"><button class="link" data-act="reset" id="rs">Reset my stats</button></p>`))}
+
+function route(){
+ const h=parseHash();if(!h){home();return}
+ need(()=>{if(h.k=='c')chalOpen(h);else if(h.k=='r')resultOpen(h);else if(h.k=='t')tourOpen(h);else home()});
+}
+app.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const v=b.dataset.v;
+ switch(b.dataset.act){
+  case 'home':clearHash();G=null;home();break;
+  case 'topics':topics();break;
+  case 'opps':opps();break;
+  case 'rand':need(()=>{opp=BOTS[Math.floor(Math.random()*BOTS.length)];pickSel=[];pick()});break;
+  case 'opp':need(()=>{opp=BOTS[+v];pickSel=[];pick()});break;
+  case 'cat':pickSel=pickSel.includes(v)?pickSel.filter(x=>x!=v):pickSel.length<2?[...pickSel,v]:[pickSel[1],v];pick();break;
+  case 'reveal':reveal();break;
+  case 'start':play();break;
+  case 'ans':answer(+v);break;
+  case 'again':pickSel=[];pick();break;
+  case 'prac':need(()=>practice(v));break;
+  case 'tab':tab=v;home();break;
+  case 'about':about();break;
+  case 'sharegame':about();setTimeout(()=>app.querySelector('.sharebox')?.scrollIntoView({block:'center'}),30);break;
+  case 'chal':chalStart();break;
+  case 'chalsame':{const rows=G.qs.map(q=>QI[q.id]).filter(Boolean);chalStart(rows.length==G.qs.length?rows:null);break}
+  case 'tour':tourMenu();break;
+  case 'pnpset':P=null;pnpSet();break;
+  case 'pnpadd':pnpSet([...pnpNames(),'']);break;
+  case 'pnpdel':pnpSet(pnpNames().filter((_,i)=>i!=+v));break;
+  case 'pnpgo':G={mode:'pnp',qs:P.rows.map(mkQ),i:0,me:[],bot:[]};play();break;
+  case 'pnprematch':P={names:P.names,rows:pickRows(P.rows.length),cur:0,res:[]};pnpPass();break;
+  case 'grpset':grpSet();break;
+  case 'tourgo':withName(tourPlay,'Your name appears in the tournament standings.');break;
+  case 'copy':copy(b,v);break;
+  case 'nshare':navigator.share({title:CFG.app,text:v,url:b.dataset.u}).catch(()=>{});break;
+  case 'rename':askName(topics,'Your name appears on challenges and tournament standings.');break;
+  case 'reset':if(b.dataset.sure){const nm=S.name;S=def();S.name=nm;save();home()}else{b.dataset.sure=1;b.textContent='Tap again to confirm reset'}break;
+ }
+});
+document.addEventListener('keydown',e=>{if(G&&!G.lock&&app.querySelector('.a')&&/^[1-4]$/.test(e.key))answer(+e.key-1)});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+<script src="../bridge.js"></script>
+</body>
+</html>
