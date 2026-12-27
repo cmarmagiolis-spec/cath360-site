@@ -23,6 +23,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>@media(min-width:1100px) and (min-height:700px){body{zoom:1.3}}</style>
+<style>@media(max-width:360px){.circ{font-size:9.5px}.wiki{width:92px;margin-left:10px}.wiki .pic,.wiki .pic img{height:100px}.pbody h2{font-size:19px}}</style>
 </head>
 <body>
 <div id="app">
@@ -143,7 +144,7 @@ function wikiPic(u){
 function showWiki(o,k){
  const w=isWiki(o.u);$('wiki').hidden=!w;$('acts').hidden=w;if(!w)return;
  $('wiki').href=o.u;$('wiki').setAttribute('aria-label','Read about this on Wikipedia: '+o.t);$('wpic').innerHTML=ICON[o.c];
- wikiPic(o.u).then(src=>{if(!src||cur!==k||!/^https:\/\/upload\.wikimedia\.org\//.test(src))return;const i=new Image();i.alt='';i.onload=()=>{if(cur===k)$('wpic').replaceChildren(i)};i.src=src});
+ wikiPic(o.u).then(src=>{if(!src||cur!==k||!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(src))return;const i=new Image();i.alt='';i.onload=()=>{if(i.naturalWidth>i.naturalHeight)i.style.objectFit='contain';if(cur===k)$('wpic').replaceChildren(i)};i.src=src});
 }
 function keyFor(d){let k=pad(d.getMonth()+1)+'-'+pad(d.getDate());return k==='02-29'?'02-28':k}
 function shift(k,n){const i=P.findIndex(o=>o.d===k);return P[(i+n+P.length)%P.length].d}
