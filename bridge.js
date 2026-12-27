@@ -1,8 +1,22 @@
-// Lets an app tell the Cath360 home page about double-clicks and Esc. Does nothing when the app is opened on its own.
+// Loaded by every app. Reports what gets used to the visit counter, and tells the home page about double-clicks and Esc.
 (() => {
-  if (window.parent === window) {
+  const alone = window.parent === window;
+  let siteJs;
+  window.cathTrack = (name, title) => {
+    if (!alone) { window.parent.postMessage({cath360: 'track', name, title}, '*'); return; }
+    siteJs?.then(() => cathCount(name, title));
+  };
+  const app = ['news', 'quiz', 'thisday'].find(n => location.pathname.includes('/' + n + '/'));
+  const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+  const opened = a => {
+    if (app === 'news') { const t = a.querySelector('h3')?.textContent || a.hostname; cathTrack('news-click', 'News story opened'); cathTrack('news-click/' + slug(t), 'News: ' + t); }
+    if (app === 'thisday') cathTrack(a.hostname.includes('wikipedia') ? 'history-wikipedia' : 'history-pubmed', 'History link opened');
+  };
+  if (app === 'thisday') document.addEventListener('click', e => { if (e.target.closest('button')) cathTrack('history-browse', 'History browsed'); }, true);
+  if (alone) {
     // Opened on its own, for example from a shared quiz link: count it as its own page.
-    const t = document.createElement('script'); t.src = '../site.js'; document.head.append(t);
+    siteJs = new Promise(r => { const t = document.createElement('script'); t.src = '../site.js'; t.onload = r; document.head.append(t); });
+    document.addEventListener('click', e => { const a = e.target.closest('a[href^="http"]'); if (a) opened(a); }, true);
     return;
   }
   const send = m => window.parent.postMessage({cath360: m}, '*');
@@ -19,15 +33,17 @@
   });
   // Claude's preview ignores links inside a nested app, so there the home page opens them. A normal website uses the link itself.
   const follow = a => {
+    opened(a);
     if (window.claude) window.parent.postMessage({cath360: 'link', url: a.href}, '*');
     else { passing = true; a.click(); passing = false; }
   };
   // A story card waits a moment, so a double-click opens full screen and a single click opens the story.
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="http"]');
-    if (!a || passing || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest(CONTROL)) return;
+    if (!a || passing || e.target.closest(CONTROL)) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey) { opened(a); return; }
     const wait = a.matches('.cell') && !full && e.detail > 0 && matchMedia('(hover:hover)').matches;
-    if (!wait && !window.claude) return;
+    if (!wait && !window.claude) { opened(a); return; }
     e.preventDefault(); e.stopPropagation();
     clearTimeout(timer);
     if (!wait) follow(a);

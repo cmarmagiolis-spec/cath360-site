@@ -331,6 +331,7 @@ function mkQ(r){const o=shuf(r[2].map((t,i)=>({t,ok:i==0})));return{cat:r[0],q:r
 function practice(id){G={mode:'prac',cats:[id],qs:shuf(Q.filter(q=>q[0]==id)).slice(0,8).map(mkQ),i:0,me:[],bot:[]};play()}
 function pips(arr,n,cur,cls){return `<div class="pips ${cls||''}" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${[...Array(n)].map((_,i)=>`<i class="${arr[i]?arr[i].ok?'ok':'no':i==cur?'cur':''}"></i>`).join('')}</div>`}
 function play(){
+ if(G.i===0)window.cathTrack?.('quiz-start','Quiz started');
  const q=G.qs[G.i],c=CM[q.cat]||{n:q.cat,c:'#555'},n=G.qs.length,vs=G.mode=='duel'||G.mode=='resp',who=G.mode=='pnp'?P.names[P.cur]:'You';
  const sc=a=>a.filter(x=>x.ok).length;
  show(head(true)+(vs?`<div class="vs"><div class="side"><span class="av" style="--c:#3bb54a">${esc(ini(named()?S.name:'You'))}</span><div><b>You</b><span id="ms">${sc(G.me)}</span></div></div><span class="vsx">VS</span><div class="side r"><span class="av" style="--c:${G.opp.c}">${esc(ini(G.opp.n))}</span><div><b>${esc(G.opp.n)}</b><span id="os">${sc(G.bot)}</span></div></div></div>`:
@@ -365,6 +366,7 @@ function review(){
 }
 function earn(me,left,bonus){const e=me*10+Math.round(left/4)+(bonus?50:0);S.pts+=e;S.log[today()]=(S.log[today()]||0)+e;S.seen+=G.qs.length;return e}
 function result(){
+ window.cathTrack?.('quiz-complete','Quiz completed');
  const me=G.me.filter(x=>x.ok).length,mt=G.me.reduce((a,x)=>a+x.t,0),n=G.qs.length;
  const left=G.me.reduce((a,x)=>a+(x.ok?SECS-x.t:0),0);
  if(G.mode=='chal')return chalDone(me,mt,left);

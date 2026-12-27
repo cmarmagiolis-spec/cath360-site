@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cath360</title>
 <meta name="claude:search" content="Cath360 home page for interventional cardiology. The Cath360 logo sits on top and three live apps fill the rest: Cath Lab Daily news, Cath360 Quiz Battle and This Day in Cardiology. Double-click an app for full screen, Esc to return; on a phone, swipe between them.">
-<meta name="description" content="Cath360: daily interventional cardiology news, the Cath360 Quiz Battle and This Day in Cardiology, all on one page.">
+<meta name="description" content="The digital home of interventional cardiology: daily interventional cardiology news, the Cath360 Quiz Battle and This Day in Cardiology, all on one page.">
 <meta name="theme-color" content="#3cc6cf">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
@@ -15,11 +15,13 @@
 :root{color-scheme:light;--navy:#04264f;--blue:#0a4a86;--red:#c00008}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;height:100dvh;overflow:hidden;display:grid;grid-template-rows:20dvh minmax(0,1fr);background:#3cc6cf;color:var(--navy);font:600 14px/1.3 "Plus Jakarta Sans",system-ui,sans-serif}
-header{background:repeating-linear-gradient(180deg,#3cc6cf 0 34px,#31b3bd 34px 68px);position:relative;display:grid;place-items:center;padding:1.2dvh 16px;min-height:0;overflow:hidden}
-h1{margin:0;height:100%;display:grid;place-items:center;min-height:0}
-h1 img{display:block;height:17.6dvh;width:auto;max-width:calc(100vw - 32px);object-fit:contain}
-.sub{position:absolute;right:24px;top:50%;translate:0 -50%;min-height:48px;padding:0 20px;border:3px solid #1b1b1f;border-radius:14px;background:var(--red);color:#fff;font:700 16px "Plus Jakarta Sans",system-ui,sans-serif;box-shadow:3px 4px 0 #1b1b1f;cursor:pointer}
+body{margin:0;height:100dvh;overflow:hidden;display:grid;grid-template-rows:12dvh minmax(0,1fr) auto;background:#3cc6cf;color:var(--navy);font:600 14px/1.3 "Plus Jakarta Sans",system-ui,sans-serif}
+header{background:repeating-linear-gradient(180deg,#3cc6cf 0 34px,#31b3bd 34px 68px);position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,22px);padding:0 16px;min-height:0;overflow:hidden}
+h1{margin:0;flex:none}
+h1 img{display:block;height:10.6dvh;width:auto}
+.tag{margin:0;font-weight:700;font-size:clamp(15px,min(1.5vw,2.6dvh),21px);line-height:1.2}
+.tag small{display:block;margin-top:3px;font-size:14px;font-weight:600}
+.sub{position:absolute;right:24px;top:50%;translate:0 -50%;min-height:44px;padding:0 20px;border:3px solid #1b1b1f;border-radius:14px;background:var(--red);color:#fff;font:700 16px "Plus Jakarta Sans",system-ui,sans-serif;box-shadow:3px 4px 0 #1b1b1f;cursor:pointer}
 .sub:active{translate:2px calc(-50% + 3px);box-shadow:none}
 .sub:focus-visible,dialog :focus-visible{outline:3px solid #0a4a86;outline-offset:3px}
 dialog{width:min(440px,calc(100vw - 32px));border:3px solid #1b1b1f;border-radius:18px;padding:24px;background:#fff;color:var(--navy);box-shadow:5px 6px 0 rgba(0,0,0,.4);font-size:16px;line-height:1.5}
@@ -41,42 +43,57 @@ iframe{display:block;width:100%;height:100%;border:0;background:#1d8f98}
 .bar svg{width:16px;height:16px;flex:none}
 .full .bar{background:var(--red)}
 nav{display:none}
+footer{background:var(--navy);color:#c9dcf0;padding:7px 16px;text-align:center;font-size:12.5px;line-height:1.45;border-top:1px solid #2c4d78}
+footer p{margin:0}
+.links{display:inline}.links[hidden]{display:none}
+.links a{color:#fff;display:inline-block;padding:2px 0;text-underline-offset:3px}.links a:not(:last-child)::after{content:"·";display:inline-block;margin:0 7px;color:#8fa9c6}
+.links a:not(:hover){text-decoration-color:transparent}
+footer a:focus-visible,nav button:focus-visible{outline:3px solid #8fd3ff;outline-offset:2px}
+#infoBox{width:min(760px,calc(100vw - 24px));height:min(820px,calc(100dvh - 32px));padding:0;overflow:hidden}
+#infoBox iframe{background:#fff}#infoBox .x{background:#fff;z-index:1;border-radius:50%}
+#moreBox .links a{display:block;color:var(--blue);padding:11px 0;border-bottom:1px solid #d5dfea;text-decoration:none;font-weight:700}#moreBox .links a::after{content:none!important}
+#moreBox p{margin:14px 0 0;font-size:13.5px}
 @media (max-width:899px){
- body{grid-template-rows:16dvh minmax(0,1fr) auto}
- header{display:flex;justify-content:space-between;gap:12px}
- h1 img{height:14dvh;max-width:calc(100vw - 170px)}
- header .sub{position:static;translate:none;flex:none;padding:0 14px}
+ body{grid-template-rows:max(64px,10dvh) minmax(0,1fr) auto}
+ footer{display:none}
+ header{justify-content:flex-start;gap:9px;padding:0 10px}
+ h1 img{height:min(max(56px,8.8dvh),17vw)}
+ .tag{flex:1;font-size:12.5px;line-height:1.15}.tag small{font-size:12px;margin-top:2px}
+ header .sub{position:static;translate:none;flex:none;padding:0 11px;font-size:15px}
  main{display:flex;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
  main::-webkit-scrollbar{display:none}
  section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
  .full .bar{min-height:48px}
  .app:not(.full) .bar{min-height:44px;background:var(--blue)}
- nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
- nav a{display:grid;place-items:center;min-height:50px;padding:4px;text-align:center;color:#c9dcf0;text-decoration:none;border-top:4px solid transparent}
+ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
+ nav a,nav button{display:grid;width:100%;border:0;background:none;font:inherit;cursor:pointer;place-items:center;min-height:50px;padding:4px;text-align:center;color:#c9dcf0;text-decoration:none;border-top:4px solid transparent}
  nav a[aria-current]{color:#fff;border-top-color:#ff3b43}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><h1><img src="logo.webp" alt="Cath360" width="1200" height="636"></h1><button class="sub" id="subOpen" type="button">Subscribe</button></header>
+<header><h1><img src="logo.webp" alt="Cath360" width="1200" height="636"></h1><p class="tag">The digital home of interventional cardiology.<small>By ACMA Medical</small></p><button class="sub" id="subOpen" type="button">Subscribe</button></header>
 <dialog id="subBox" aria-labelledby="subT">
   <button class="x" id="subX" type="button" aria-label="Close">×</button>
-  <h2 id="subT">Cath360 weekly update</h2>
-  <p>One email a week: the top interventional cardiology news, new quiz questions and this week in cardiology history.</p>
+  <h2 id="subT">Cath360 Weekly</h2>
+  <p>Every Monday: five important cardiovascular news stories, one clinical quiz question, one historical milestone and one upcoming conference.</p>
   <form id="subForm" method="post" target="_blank">
     <label for="subMail">Email address</label>
     <input id="subMail" type="email" autocomplete="email" required placeholder="you@example.com">
-    <button class="sub" id="subGo">Send me the weekly update</button>
+    <button class="sub" id="subGo">Get Cath360 Weekly</button>
   </form>
-  <small id="subNote">Your email is used only for this update. Unsubscribe any time.</small>
+  <small id="subNote">Your email is used only for Cath360 Weekly. Unsubscribe any time.</small>
 </dialog>
 <main id="apps">
   <section id="news"><div class="app"><iframe src="news/index.html" title="Cath Lab Daily" allow="fullscreen; clipboard-write; web-share"></iframe><button class="bar" type="button"></button></div></section>
   <section id="quiz"><div class="app"><iframe src="quiz/index.html" title="Cath360 Quiz Battle" allow="fullscreen; clipboard-write; web-share"></iframe><button class="bar" type="button"></button></div></section>
   <section id="thisday"><div class="app"><iframe src="thisday/index.html" title="This Day in Cardiology" allow="fullscreen; clipboard-write; web-share"></iframe><button class="bar" type="button"></button></div></section>
 </main>
-<nav aria-label="Apps"><a href="#news">Cath Lab Daily</a><a href="#quiz">Quiz Battle</a><a href="#thisday">This Day</a></nav>
+<nav aria-label="Apps"><a href="#news">Cath Lab Daily</a><a href="#quiz">Quiz Battle</a><a href="#thisday">This Day</a><button type="button" id="more" aria-haspopup="dialog">More</button></nav>
+<footer><p><span class="links"><a href="info/index.html#about">About</a><a href="info/index.html#editorial-board">Editorial Board</a><a href="info/index.html#contact">Contact</a><a href="info/index.html#privacy">Privacy</a><a href="info/index.html#terms">Terms</a><a href="info/index.html#disclosures">Disclosures</a><a href="info/index.html#report-an-error">Report an Error</a></span> &nbsp; © 2026 ACMA Medical LLC. All rights reserved.</p><p>Cath360 is an educational platform for healthcare professionals. Content is provided for educational purposes and does not replace independent clinical judgment.</p></footer>
+<dialog id="moreBox" aria-label="About Cath360"><button class="x" type="button" aria-label="Close">×</button><h2>Cath360</h2><div class="links"><a href="info/index.html#about">About</a><a href="info/index.html#editorial-board">Editorial Board</a><a href="info/index.html#contact">Contact</a><a href="info/index.html#privacy">Privacy</a><a href="info/index.html#terms">Terms</a><a href="info/index.html#disclosures">Disclosures</a><a href="info/index.html#report-an-error">Report an Error</a></div><p>© 2026 ACMA Medical LLC. All rights reserved.</p><p>Cath360 is an educational platform for healthcare professionals. Content is provided for educational purposes and does not replace independent clinical judgment.</p></dialog>
+<dialog id="infoBox" aria-label="About Cath360"><button class="x" type="button" aria-label="Close">×</button><iframe title="About Cath360"></iframe></dialog>
 <script src="site.js"></script>
 <script>
 {
@@ -97,8 +114,11 @@ function open(a){if(full)return;full=a;paint();
 function close(){if(!full)return;full=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});paint()}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-addEventListener('message',e=>{const a=apps.find(x=>frame(x).contentWindow===e.source);if(!a||!e.data)return;
-  if(e.data.cath360==='open')open(a);else if(e.data.cath360==='close')close();else if(e.data.cath360==='used')cathCount('used-'+a.parentNode.id,frame(a).title+': used');
+const infoBox=document.getElementById('infoBox'),infoFrame=infoBox.querySelector('iframe'),moreBox=document.getElementById('moreBox');
+addEventListener('message',e=>{const a=apps.find(x=>frame(x).contentWindow===e.source);if(!e.data||!a&&e.source!==infoFrame.contentWindow)return;
+  if(!a&&e.data.cath360!=='link'){if(e.data.cath360==='close')infoBox.close();return}
+  if(e.data.cath360==='open')open(a);else if(e.data.cath360==='close')close();else if(e.data.cath360==='track'&&/^(quiz|news|history)-[a-z0-9\/-]{1,90}$/.test(e.data.name))cathCount(e.data.name,String(e.data.title||'').slice(0,120));
+  else if(e.data.cath360==='used')cathCount('used-'+a.parentNode.id,frame(a).title+': used');
   else if(e.data.cath360==='ready')paint();
   else if(e.data.cath360==='link'&&/^https:\/\//.test(e.data.url)){const l=document.createElement('a');l.href=e.data.url;l.target='_blank';l.rel='noopener';document.body.append(l);l.click();l.remove()}});
 for(const a of apps)a.querySelector('.bar').addEventListener('click',()=>a===full?close():open(a));
@@ -115,6 +135,11 @@ document.getElementById('subOpen').addEventListener('click',()=>{box.showModal()
 document.getElementById('subX').addEventListener('click',()=>box.close());
 box.addEventListener('click',e=>{if(e.target===box)box.close()});
 form.addEventListener('submit',e=>{if(!ready){e.preventDefault();return}cathCount('subscribe-sent','Subscribe form sent');setTimeout(()=>box.close(),300)});
+// About, Privacy and the other information pages open over the site; each link also works as a normal page.
+document.querySelectorAll('.links').forEach(l=>l.hidden=!CATH360.infoPages);
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();moreBox.close();infoFrame.src='about:blank';infoBox.showModal();setTimeout(()=>{infoFrame.src=a.getAttribute('href')},0)}));
+document.getElementById('more').addEventListener('click',()=>moreBox.showModal());
+for(const d of[infoBox,moreBox]){d.querySelector('.x').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 mark();paint();
 }
 </script>
