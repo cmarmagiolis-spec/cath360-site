@@ -3,7 +3,7 @@ const CATH360 = {
   goatcounter: 'cath360', // visit counter code: 'cath360' if your counter is cath360.goatcounter.com
   subscribeAction: '',  // the address your newsletter service gives for its sign-up form (https://...)
   subscribeField: 'email',
-  infoPages: false      // show About, Editorial Board, Contact, Privacy, Terms, Disclosures and Report an Error
+  infoPages: true       // show the information links (Contact and Privacy for now)
 };
 // Visit counting. No cookies. Not used inside Claude's preview.
 // Events: visitor-new, visitor-returning, visitor-month-YYYY-MM, used-<app>, fullscreen-<app>, quiz-start, quiz-complete,

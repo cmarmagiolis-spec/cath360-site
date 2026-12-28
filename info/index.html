@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact and Privacy | Cath360</title>
+<meta name="claude:search" content="Cath360 contact details and privacy notice.">
+<link rel="icon" href="../favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;scroll-padding-top:220px}*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#04264f;font:500 16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+nav{position:sticky;top:0;background:#04264f;padding:14px 60px 12px 24px;display:flex;flex-wrap:wrap;gap:2px 18px}
+nav a{color:#fff;font-weight:700;font-size:14px;padding:6px 0;text-decoration:none;border-bottom:3px solid transparent}nav a[aria-current]{border-color:#ff3b43}
+main{max-width:680px;padding:26px 24px 40px;margin:0 auto}
+h1{font-size:30px;line-height:1.15;margin:0 0 14px}h3{font-size:17px;margin:22px 0 4px}p,ul{margin:0 0 12px}li{margin-bottom:6px}.lead{font-size:19px;font-weight:700}
+main a{color:#0a4a86;font-weight:700}:focus-visible{outline:3px solid #0a4a86;outline-offset:3px}nav :focus-visible{outline-color:#8fd3ff}
+small{display:block;margin-top:26px;padding-top:14px;border-top:1px solid #d5dfea;font-size:13px}
+.js section{display:none}.js section.on{display:block}section+section{margin-top:36px}.js section+section{margin-top:0}
+</style>
+</head>
+<body>
+<nav aria-label="Information"><a id="home" href="../index.html" hidden>← Cath360</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a></nav>
+<main>
+<section id="contact"><h1>Contact</h1><p>For questions, suggestions or partnership enquiries, message the editor on <a href="https://www.linkedin.com/in/kostas-marmagkiolis" target="_blank" rel="noopener">LinkedIn</a>.</p><p>Please don't send patient information. Cath360 can't give medical advice about individual patients. In an emergency, call your local emergency number.</p></section>
+<section id="privacy"><h1>Privacy</h1><p>This notice explains what information the Cath360 website uses.</p>
+<h3>Visits</h3><p>We count visits with GoatCounter, which doesn't use cookies. It records the page viewed, the referring site, browser type, screen size and approximate location such as country. We also count actions such as starting a quiz, opening a news story or using an app in full screen. We don't connect these counts to your name or email address.</p>
+<h3>Information stored in your browser</h3><p>Your browser keeps the date of your last visit, so we can count new and returning visitors, and your quiz name, scores and news filter. The date isn't stored if your browser sends a Do Not Track or Global Privacy Control signal. You can delete all of it by clearing this site's data in your browser.</p>
+<h3>Cath360 Weekly</h3><p>If you subscribe, our email service provider stores your email address so we can send you the newsletter. You can unsubscribe with the link in any issue. We don't sell your email address.</p>
+<h3>Quiz challenges</h3><p>If you share a challenge or tournament, the link contains the name you entered and your result. Anyone with the link can see them.</p>
+<h3>Other services</h3><p>The site is hosted by GitHub, loads fonts from Google and loads some pictures from Wikipedia. These services receive your IP address when your browser contacts them, under their own privacy policies. Links lead to sites that we don't control.</p>
+<h3>Your choices</h3><p>To ask for a copy or deletion of the information we hold about you, use the details under Contact. Cath360 is meant for healthcare professionals, not for children.</p></section>
+<small>Last updated December 27, 2026. © 2026 ACMA Medical LLC. All rights reserved. CATH360™ is a trademark of ACMA Medical LLC.</small>
+</main>
+<script>
+{
+document.documentElement.classList.add('js');
+const ids=[...document.querySelectorAll('section')].map(s=>s.id);
+const show=()=>{const h=location.hash.slice(1),id=ids.includes(h)?h:ids[0];for(const s of document.querySelectorAll('section'))s.classList.toggle('on',s.id===id);
+ for(const a of document.querySelectorAll('nav a[href^="#"]'))a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
+addEventListener("hashchange",show);addEventListener("load",()=>scrollTo(0,0));show();
+document.getElementById('home').hidden=window.parent!==window;
+}
+</script>
+<script src="../bridge.js"></script>
+</body>
+</html>
