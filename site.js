@@ -1,6 +1,6 @@
 // Cath360 settings: fill these in once the accounts exist. While a value is empty, that feature stays off.
 const CATH360 = {
-  goatcounter: '',      // visit counter code: 'cath360' if your counter is cath360.goatcounter.com
+  goatcounter: 'cath360', // visit counter code: 'cath360' if your counter is cath360.goatcounter.com
   subscribeAction: '',  // the address your newsletter service gives for its sign-up form (https://...)
   subscribeField: 'email',
   infoPages: false      // show About, Editorial Board, Contact, Privacy, Terms, Disclosures and Report an Error
