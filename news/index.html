@@ -62,6 +62,12 @@ header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-
 .ct{background:var(--c);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 7px;font:700 12px/1.6 "Plus Jakarta Sans"}
 .new{background:#3bb54a;color:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 7px;font:800 11px/1.6 "Plus Jakarta Sans"}
 .cell h3{margin:4px 0 2px;font:800 19px/1.2 "Plus Jakarta Sans";letter-spacing:-.3px;color:var(--c)}
+.rs{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 4px}
+.r{--k:#4a4a55;display:inline-flex;align-items:center;gap:5px;background:#fff;color:var(--k);border:2px solid var(--k);border-radius:8px;padding:0 7px;font:800 12px/1.7 "Plus Jakarta Sans"}
+.r-met{--k:#156b2a}.r-ni{--k:#0b5a8a}.r-goal{--k:#156b2a;border-style:dashed}.r-missed{--k:#a3182c}.r-safety{--k:#7a4300;background:#fff3c4}
+.key{margin:14px 12px 0;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:4px 14px}
+.key summary{cursor:pointer;font:800 15px/1.4 "Plus Jakarta Sans";min-height:44px;display:flex;align-items:center}
+.key dl{margin:0 0 10px;display:grid;gap:8px;font-size:14px}.key dd{margin:2px 0 0}
 .cell p{margin:0;font:500 14.5px/1.45 "Plus Jakarta Sans"}
 .rm{position:absolute;top:-12px;right:-8px;width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--ink);font:800 18px/1 "Plus Jakarta Sans";box-shadow:2px 2px 0 var(--ink)}
 .c-Coronary{--c:var(--cor);--l:var(--corL)}.c-Structural{--c:var(--str);--l:var(--strL)}.c-Endovascular{--c:var(--end);--l:var(--endL)}.c-Imaging{--c:var(--img);--l:var(--imgL)}
@@ -72,6 +78,7 @@ header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-
 @media(max-width:400px){.cell{grid-template-columns:76px minmax(0,1fr);gap:10px}.badge{width:76px;height:72px}.badge b{font-size:16px}.cell h3{font-size:19px}.cell p{font-size:14px}}
 </style>
 <div class="band"><h2 class="ttl" id="feedTitle">Today's feed</h2></div>
+<details class="key"><summary>What do the result labels mean?</summary><dl id="key"></dl></details>
 <div class="feed" id="feed" aria-live="polite"></div>
 <p class="note">Tap a card to open the journal or meeting page. Logos identify each journal, meeting or agency; other sources show a colour badge.</p>
 
@@ -204,7 +211,11 @@ const pd=s=>{const m=String(s).match(/(?:(\d{1,2})\s+)?([A-Za-z]{3})[a-z]*\s+(\d
 const monthOf=s=>{const t=pd(s);return t?new Date(t).toLocaleDateString('en-US',{month:'long',year:'numeric'}):'Undated'};
 const items=()=>[...added.map(id=>PICKS.find(p=>p.id===id)).filter(Boolean).map(n=>[n,1]),...FEED.map(n=>[n,0])].sort((a,b)=>pd(b[0].d)-pd(a[0].d)||b[1]-a[1]);
 const badge=n=>logoOf(n)?`<div class="badge lg${FULL[logoOf(n)]?' full':''}"${FULL[logoOf(n)]?` style="background:${FULL[logoOf(n)]}"`:''}><img src="${LOGO_DATA[logoOf(n)]||`logos/${logoOf(n)}.png`}" alt="${esc(n.s==='News'?'Endovascular Today':n.s)}" loading="lazy"></div>`:`<div class="badge" style="--s:${SRC[n.s]||'#444'}"><b>${esc(n.s)}</b><svg viewBox="0 0 56 56">${ICON[n.i]||''}</svg></div>`;
-const cell=(n,isNew)=>`<a class="cell c-${n.c}" href="${esc(n.u)}" target="_blank" rel="noopener">${badge(n)}<div><div class="top"><span class="ct">${n.c}</span><span>${esc(n.s)} · ${esc(n.d)}</span>${isNew?'<span class="new">NEW!</span>':''}</div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p></div>${isNew&&owner?`<button class="rm" data-rm="${n.id}" aria-label="Remove ${esc(n.t)} from feed">×</button>`:''}</a>`;
+const RES={met:['✓','Met endpoint','A randomized trial met its main endpoint: better than the comparison.'],ni:['=','Noninferior','A randomized trial met its main endpoint: not worse than the comparison, within a preset margin.'],goal:['✓','Met goal, single arm','A study without a comparison group reported meeting its main goal.'],missed:['✗','Missed endpoint','A randomized trial did not meet its main efficacy endpoint. The finding can still matter for practice.'],obs:['○','Observational','A registry, cohort or other non-randomized study: it can show a link, not proof.'],ana:['○','Analysis','A meta-analysis, follow-up, subgroup, post hoc or cost study.'],wait:['…','No results yet','A trial design or enrollment update.'],safety:['⚠','Safety signal','The study or an FDA notice reported a notable harm or risk. It can appear with another label.']};
+const pill=k=>`<span class="r r-${k}"><span aria-hidden="true">${RES[k][0]}</span>${RES[k][1]}</span>`;
+const labels=n=>{const L=[n.r,n.w?'safety':''].filter(k=>Object.hasOwn(RES,k));return L.length?`<div class="rs">${L.map(pill).join('')}</div>`:''};
+document.getElementById('key').innerHTML=Object.keys(RES).map(k=>`<div><dt>${pill(k)}</dt><dd>${RES[k][2]}</dd></div>`).join('');
+const cell=(n,isNew)=>`<a class="cell c-${n.c}" href="${esc(n.u)}" target="_blank" rel="noopener">${badge(n)}<div><div class="top"><span class="ct">${n.c}</span><span>${esc(n.s)} · ${esc(n.d)}</span>${isNew?'<span class="new">NEW!</span>':''}</div><h3>${esc(n.t)}</h3>${labels(n)}<p>${esc(n.x)}</p></div>${isNew&&owner?`<button class="rm" data-rm="${n.id}" aria-label="Remove ${esc(n.t)} from feed">×</button>`:''}</a>`;
 const chips=document.getElementById('chips'),feed=document.getElementById('feed'),picks=null;
 function renderChips(){const it=items();chips.innerHTML=['All',...Object.keys(CAT)].map(k=>{const n=k==='All'?it.length:it.filter(([x])=>x.c===k).length;return `<button class="blob" style="--c:${k==='All'?'#0b4f56':`var(${CAT[k]})`}" data-f="${k}" aria-pressed="${filter===k}">${k==='Endovascular'?'Endo&shy;vascular':k}<span class="n">${n}</span></button>`}).join('')}
 function renderFeed(){
@@ -225,7 +236,7 @@ try{document.getElementById('today').textContent='Interventional news · '+new D
 all();
 // Website copy: stories come from feed.json; the FEED list above is the fallback.
 fetch('feed.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
- const L=(d.stories||[]).filter(n=>CAT[n.cat]&&/^https:\/\//.test(n.url)).map(n=>({c:n.cat,s:n.src,d:n.dateLabel,t:n.title,i:n.icon,x:n.summary,u:n.url}));
+ const L=(d.stories||[]).filter(n=>CAT[n.cat]&&/^https:\/\//.test(n.url)).map(n=>({c:n.cat,s:n.src,d:n.dateLabel,t:n.title,i:n.icon,x:n.summary,u:n.url,r:n.result||"",w:n.safety===true}));
  if(L.length){FEED.splice(0,FEED.length,...L);all()}
 }).catch(()=>{});
 
