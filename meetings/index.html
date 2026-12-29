@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cath360 Meetings</title>
+<meta name="claude:search" content="A playful calendar app of interventional cardiology conferences worldwide for 2027 in the Cath Lab Daily arcade style: striped teal background, deep teal header, chunky outlined cards and jelly-blob category buttons. Switch between global, US and international meetings, browse a month grid, a list or by country, search, and open a meeting to add it to Google Calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#1d8f98,#0c3a3f);--deep:#0b4f56;--deep2:#0e636b;--t1:#3cc6cf;--t2:#31b3bd;--ink:#1b1b1f;--red:#c00008;
+--cor:#e8384f;--corL:#ffe1e5;--corD:#d0233b;--str:#3a86ff;--strL:#e0ecff;--strD:#1f6ae0;--vas:#ff9f1c;--vasL:#fff0d9;--vasD:#d26f00;
+--hf:#9b5de5;--hfL:#efe4ff;--hfD:#7b3fc7;--gen:#1d2f6b;--genL:#e3e8f7;--genD:#1d2f6b;--edu:#3bb54a;--eduL:#e2f6e4;--eduD:#156b2a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page) radial-gradient(circle at 20% 0,rgba(255,255,255,.18),transparent 60%);color:var(--ink);font:500 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+#app{max-width:1500px;margin:0 auto;min-height:100vh;background:repeating-linear-gradient(180deg,var(--t1) 0 34px,var(--t2) 34px 68px);box-shadow:0 0 0 3px var(--ink),0 20px 60px rgba(0,0,0,.35);padding-bottom:30px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.3px;line-height:1.1}
+.ttl{font:800 20px/1.1 "Plus Jakarta Sans",sans-serif;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<style>
+header{position:sticky;top:0;z-index:6;background:var(--deep);color:#fff;border-bottom:4px solid var(--ink);display:grid;grid-template-columns:52px 1fr 52px;align-items:center;padding:8px 8px 6px}
+.logo{font:800 clamp(26px,7vw,34px)/1.05 "Plus Jakarta Sans";letter-spacing:-.6px;text-align:center;color:#fff}
+.sub{display:block;font:600 12.5px/1.2 "Plus Jakarta Sans";color:#bfe9ec;margin-top:4px;letter-spacing:0}
+.ib{width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;box-shadow:2px 2px 0 var(--ink)}
+.ib:active{transform:translate(2px,2px);box-shadow:none}
+</style>
+<header>
+  <span class="ib" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b1b1f" stroke-width="2.4"><rect x="3" y="5" width="18" height="16" rx="3" fill="#e8384f"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+  <h1 class="logo" id="appTitle">Cath360 Meetings<span class="sub" id="sub">Interventional cardiology conferences</span></h1>
+  <button class="ib" id="today" aria-label="Jump to this month" title="This month"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1b1f" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="#1b1b1f"/></svg></button>
+</header>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px 12px 0}
+.seg{display:inline-flex;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:3px;gap:3px;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
+.seg button{min-height:40px;padding:0 14px;border-radius:10px;font:800 14px "Plus Jakarta Sans";color:var(--ink)}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--deep);color:#fff}
+.find{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:10px 12px 0}
+.find select,.find input{min-height:46px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:0 12px;font:700 16px "Plus Jakarta Sans";box-shadow:3px 4px 0 rgba(0,0,0,.35)}
+.find input{width:min(320px,100%)}
+</style>
+<div class="ctl">
+  <div class="seg" role="group" aria-label="Region">
+    <button data-region="all" aria-pressed="true">Global</button>
+    <button data-region="us" aria-pressed="false">US</button>
+    <button data-region="intl" aria-pressed="false">Outside US</button>
+  </div>
+  <div class="seg" role="tablist" aria-label="View">
+    <button role="tab" data-view="month" aria-selected="true">Month</button>
+    <button role="tab" data-view="list" aria-selected="false">List</button>
+    <button role="tab" data-view="country" aria-selected="false">Country</button>
+  </div>
+</div>
+<div class="find">
+  <select id="country" aria-label="Country"><option value="">All countries</option></select>
+  <input id="q" type="search" placeholder="Search meeting or city" aria-label="Search">
+</div>
+
+<style>
+.band{background:var(--deep2);border-block:3px solid var(--ink);margin:16px 0 0;padding:6px 14px;text-align:center}
+.blobs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:16px 12px 4px;max-width:560px;margin:0 auto}
+.blob{position:relative;aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.6) 0 12%,transparent 34%),var(--c);box-shadow:inset -5px -7px 0 rgba(0,0,0,.18),3px 4px 0 rgba(0,0,0,.35);display:grid;place-items:center;padding:3px;text-align:center;font:800 clamp(9px,2.7vw,13px)/1.1 "Plus Jakarta Sans";color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);transition:transform .12s}
+.blob[aria-pressed=false]{filter:grayscale(1) brightness(1.25);opacity:.55}
+.blob .n{position:absolute;top:-9px;right:-5px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:0 6px;font:800 11px/1.4 "Plus Jakarta Sans";color:var(--ink);text-shadow:none}
+@media(max-width:420px){.blobs{gap:7px;padding-inline:8px}}
+</style>
+<div class="band"><h2 class="ttl">Pick a lane</h2></div>
+<div class="blobs" id="cats" role="toolbar" aria-label="Filter by category"></div>
+
+<style>
+.wrap{padding:0 12px;max-width:1240px;margin:0 auto}
+.mhead{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:16px;background:var(--deep2);border:3px solid var(--ink);border-radius:16px;padding:8px;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
+.mhead h2{flex:1;text-align:center;color:#fff;font-size:clamp(22px,5vw,30px)}
+.mhead h2 small{display:block;font:700 12.5px "Plus Jakarta Sans";color:#bfe9ec;margin-top:2px}
+.nb{width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font:800 22px/1 "Plus Jakarta Sans";color:var(--ink);flex:none}
+.nb:disabled{opacity:.35;cursor:default}
+.strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 8px;scrollbar-width:thin}
+.strip button{flex:none;scroll-snap-align:center;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:4px 10px;min-height:44px;font:800 13px/1.2 "Plus Jakarta Sans";color:var(--ink);box-shadow:2px 3px 0 rgba(0,0,0,.3)}
+.strip button b{display:block;font:700 11px "Plus Jakarta Sans";color:#3b3b44}
+.strip button.on{background:var(--red);color:#fff}.strip button.on b{color:#ffd9de}
+.card{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:3px 4px 0 rgba(0,0,0,.35);overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dow{font:800 12px "Plus Jakarta Sans";padding:6px;text-align:center;background:var(--deep);color:#fff}
+.day{min-height:104px;border-right:2px solid #dfe9ea;border-bottom:2px solid #dfe9ea;padding:4px 0 6px;display:flex;flex-direction:column;gap:3px}
+.day:nth-child(7n){border-right:0}
+.day.out{background:#f1f6f6}.day.out .dn{opacity:.35}
+.dn{font:800 13px "Plus Jakarta Sans";padding:0 6px;color:#3b3b44}
+.day.today .dn{background:var(--red);color:#fff;border-radius:999px;width:26px;height:26px;display:grid;place-items:center;margin-left:3px;padding:0}
+.ev{display:block;text-align:left;background:var(--c);color:#fff;font:800 11.5px/1.25 "Plus Jakarta Sans";padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:21px;border-block:2px solid var(--ink);text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.ev.cont{color:transparent;text-shadow:none}.ev.cont.wk{color:#fff}
+.ev.first{border-left:2px solid var(--ink);border-radius:7px 0 0 7px;margin-left:3px}
+.ev.last{border-right:2px solid var(--ink);border-radius:0 7px 7px 0;margin-right:3px}
+.more{font:800 11px "Plus Jakarta Sans";color:#3b3b44;padding:0 6px;text-align:left;min-height:20px}
+@media(max-width:640px){.day{min-height:62px}.ev{font-size:0;min-height:10px;padding:0;border-width:1.5px}.dow{font-size:11px;padding:5px 2px}.more{font-size:10px}}
+</style>
+<main class="wrap">
+<section id="vMonth">
+  <div class="mhead">
+    <button class="nb" id="prev" aria-label="Previous month">‹</button>
+    <h2 id="mTitle"></h2>
+    <button class="nb" id="next" aria-label="Next month">›</button>
+  </div>
+  <div class="strip" id="strip" aria-label="Months"></div>
+  <div class="card"><div class="grid" id="grid"></div></div>
+</section>
+
+<style>
+.mo{display:inline-block;margin:22px 0 0;background:var(--deep);color:#fff;border:3px solid var(--ink);border-radius:12px;padding:3px 12px;font:800 15px/1.4 "Plus Jakarta Sans";box-shadow:2px 3px 0 rgba(0,0,0,.3)}
+.mo span{color:#bfe9ec;font-weight:700;margin-left:6px}
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:0 16px}
+.cell{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;background:var(--l);border:3px solid var(--ink);border-radius:16px;padding:10px;margin-top:14px;box-shadow:3px 4px 0 rgba(0,0,0,.35);color:var(--ink);transition:transform .1s}
+.cell:active{transform:translate(2px,3px);box-shadow:1px 1px 0 rgba(0,0,0,.35)}
+.badge{width:76px;min-height:76px;border-radius:14px;border:3px solid var(--ink);display:grid;place-items:center;align-content:center;text-align:center;padding:4px;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.35) 0 14%,transparent 38%),var(--c);box-shadow:inset -4px -6px 0 rgba(0,0,0,.2);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.badge b{font:800 13px/1 "Plus Jakarta Sans";text-transform:none}
+.badge i{font:800 20px/1.05 "Plus Jakarta Sans";font-style:normal;letter-spacing:-.5px;margin-top:3px}
+.cell h3{margin:4px 0 2px;font-size:18px;line-height:1.2;color:var(--d)}
+.top{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font:600 12.5px/1.3 "Plus Jakarta Sans";color:#3b3b44}
+.ct{background:var(--c);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 7px;font:700 12px/1.6 "Plus Jakarta Sans"}
+.tbcb{background:#fff3c4;color:#7a4300;border:2px dashed #7a4300;border-radius:8px;padding:0 7px;font:800 11px/1.6 "Plus Jakarta Sans"}
+.loc{margin:0;font:600 14px/1.4 "Plus Jakarta Sans";color:#2a2a33}
+.cell.tbc{border-style:dashed}
+.empty{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:22px;text-align:center;margin-top:14px;font-weight:700;grid-column:1/-1}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}
+.cbtn{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 12px;text-align:left;box-shadow:3px 4px 0 rgba(0,0,0,.35);font:700 14px/1.25 "Plus Jakarta Sans";min-height:64px}
+.cbtn b{display:block;font:800 28px/1 "Plus Jakarta Sans";color:var(--red)}
+.cbtn.on{background:var(--deep);color:#fff}.cbtn.on b{color:#fff}
+.cbar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:8px;border:2px solid var(--ink)}
+.cbar i{background:var(--c)}
+</style>
+<section id="vMonthList"></section>
+<section id="vList" hidden></section>
+<section id="vCountry" hidden><div class="cgrid" id="cgrid"></div><div id="clist"></div></section>
+</main>
+
+<style>
+dialog{width:min(480px,calc(100vw - 24px));border:3px solid var(--ink);border-radius:18px;padding:0;background:#fff;color:var(--ink);box-shadow:5px 6px 0 rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(6,58,62,.7)}
+.dh{background:var(--c);color:#fff;padding:18px 56px 16px 18px;border-bottom:3px solid var(--ink);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.dh small{font:800 12.5px "Plus Jakarta Sans";opacity:.95}
+.dh h3{font-size:24px;margin-top:4px}
+.db{padding:16px 18px 18px}
+.db dl{display:grid;grid-template-columns:78px 1fr;gap:6px 10px;margin:0 0 14px;font-size:15px}
+.db dt{color:#55555f;font-weight:700}.db dd{margin:0;font-weight:700}
+.note{background:#fff3c4;border:2px dashed #7a4300;border-radius:10px;padding:8px 10px;font:700 13.5px/1.4 "Plus Jakarta Sans";color:#7a4300;margin:0 0 14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:800 15px "Plus Jakarta Sans";text-decoration:none;box-shadow:3px 4px 0 var(--ink)}
+.btn.p{background:var(--red);color:#fff}
+.btn:active{transform:translate(2px,3px);box-shadow:none}
+.x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid var(--ink);font:800 20px/1 "Plus Jakarta Sans";box-shadow:2px 2px 0 var(--ink)}
+.foot{margin:26px 12px 0;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:4px 14px;max-width:1216px;margin-inline:auto}
+.foot summary{cursor:pointer;font:800 15px/1.4 "Plus Jakarta Sans";min-height:44px;display:flex;align-items:center}
+.foot p{font-size:14px;margin:0 0 10px}
+.fine{font-size:12.5px;color:#063a3e;text-align:center;margin:14px 18px 0;font-weight:700}
+</style>
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+
+<details class="foot wrap">
+  <summary>Where the dates come from</summary>
+  <p>Dates come from organiser sites (SCAI, CRF, PCRonline, ESC, CVIT, CCT, ICFI, SOLACI, Euro CTO Club, CSANZ, Chinese Medical Association) and the Cardiac Interventions Today 2027 calendar, last checked 29 December 2026. Dashed cards have no confirmed 2027 dates yet. Confirm with the organiser before booking travel.</p>
+</details>
+<p class="fine">Tap a meeting for dates, the official site and Add to calendar.</p>
+</div>
+
+<script>
+{
+/* ===== Data. Edit here. Fields: name, start, end, city, country, category, tbc(1 = dates not confirmed), note, url ===== */
+const SHORT={cor:"Coronary",str:"Structural",vas:"Endo&shy;vascular",hf:"Imaging",gen:"Major",edu:"Fellows"};
+const CATS={cor:"Coronary",str:"Structural",vas:"Endovascular",hf:"Imaging & HF",gen:"Major meetings",edu:"Fellows & innovation"};
+const E=[
+["ICI 2026 – Innovations in Cardiovascular Interventions","2026-12-06","2026-12-08","Tel Aviv","Israel","edu"],
+["SCAI 2026 Fellows Courses","2026-12-09","2026-12-13","Miami, FL","United States","edu"],
+["Fellows India 2027","2027-01-08","2027-01-10","Bengaluru","India","edu"],
+["Taiwan Transcatheter Therapeutics (TTT 2027)","2027-01-09","2027-01-10","Taipei","Taiwan","cor"],
+["CCT 2027 Structural Heart Disease Course","2027-01-16","2027-01-16","Tokyo","Japan","str"],
+["ISET 2027","2027-01-18","2027-01-21","Miami Beach, FL","United States","vas"],
+["Complex Coronary Summit (CTO Plus + Interventional Complications)","2027-01-20","2027-01-22","Miami Beach, FL","United States","cor",0,"New CRF meeting that merges CTO Plus and the Interventional Complications course.","https://www.interventionalcomplications.com/"],
+["CSI America 2027","2027-01-20","2027-01-22","Orlando, FL","United States","str"],
+["Controversies & Advances in the Treatment of CV Disease","2027-01-21","2027-01-22","Beverly Hills, CA","United States","gen"],
+["MIO-Live 2027","2027-01-25","2027-01-26","Rome","Italy","cor"],
+["LINC 2027 – Leipzig Interventional Course","2027-01-26","2027-01-28","Leipzig","Germany","vas"],
+["TCT Plus Africa 2027","2027-01-28","2027-01-30","Tunis","Tunisia","cor"],
+["Miami Valves 2027","2027-01-28","2027-01-30","Miami, FL","United States","str"],
+["GulfPCR-GIM & PCR Gulf Valves 2027","2027-01-29","2027-01-30","Dubai","United Arab Emirates","cor",0,"","https://www.pcronline.com/Courses"],
+["JIM GISE 2027 – Joint Interventional Meeting","2027-02-03","2027-02-05","Rome","Italy","cor"],
+["German CTO & CHIP Meeting 2027","2027-02-04","2027-02-05","Hamburg","Germany","cor",0,"","https://www.eurocto.eu/"],
+["New York Transcatheter Valves","2027-02-05","2027-02-05","New York, NY","United States","str"],
+["EAPCI 2027 Congress","2027-02-18","2027-02-20","Milan","Italy","cor",0,"First edition as a full congress (formerly EAPCI Summit).","https://www.escardio.org/events/congresses/eapci-congress/"],
+["PCR Tokyo Valves 2027","2027-02-19","2027-02-21","Tokyo","Japan","str",0,"","https://www.pcronline.com/Courses/PCR-Tokyo-Valves"],
+["THT 2027 – Technology & Heart Failure Therapeutics","2027-02-22","2027-02-24","Boston, MA","United States","hf"],
+["Scottsdale Interventional Forum","2027-03-01","2027-03-04","Scottsdale, AZ","United States","cor"],
+["Houston Aortic Symposium","2027-03-04","2027-03-06","Houston, TX","United States","vas"],
+["CRT 2027 – Cardiovascular Research Technologies","2027-03-06","2027-03-09","Washington, DC","United States","cor"],
+["OEIS 14th Annual Meeting","2027-03-11","2027-03-13","Orlando, FL","United States","vas"],
+["TCT Plus LATAM Valves 2027","2027-03-17","2027-03-19","São Paulo","Brazil","str"],
+["India Live 2027","2027-03-19","2027-03-21","New Delhi","India","cor",0,"","https://www.indialive2027.org/"],
+["SVM Fellows Course","2027-03-20","2027-03-21","Chicago, IL","United States","edu"],
+["SIR 2027 Annual Scientific Meeting","2027-03-20","2027-03-24","Los Angeles, CA","United States","vas"],
+["APSC 2027 – Asian Pacific Society of Cardiology","2027-03-26","2027-03-28","Yokohama","Japan","gen"],
+["Charing Cross (CX) Symposium 2027","2027-04-06","2027-04-08","London","United Kingdom","vas"],
+["CIT 2027 – China Interventional Therapeutics","2027-04-09","2027-04-11","Beijing","China","cor"],
+["ACC.27 Scientific Session","2027-04-10","2027-04-12","Houston, TX","United States","gen"],
+["ARCH 2027","2027-04-14","2027-04-17","St. Louis, MO","United States","cor"],
+["PICS-IPC Istanbul","2027-04-14","2027-04-17","Istanbul","Türkiye","str"],
+["AVAM 2027","2027-04-15","2027-04-16","Bordeaux","France","str"],
+["TCTAP 2027","2027-04-20","2027-04-23","Seoul","South Korea","cor"],
+["Venous Symposium","2027-04-22","2027-04-24","New York, NY","United States","vas"],
+["CV Transforum Spring","2027-04-29","2027-05-01","Nashville, TN","United States","edu"],
+["SCAI 2027 Scientific Sessions (50th anniversary)","2027-05-02","2027-05-04","Fort Lauderdale, FL","United States","cor",0,"Held with the AVLS Annual Congress.","https://www.scai.org/education-and-events/events-schedule/scai-2027-scientific-sessions"],
+["Northwell Health Cardiovascular Fellows Course","2027-05-06","2027-05-08","Las Vegas, NV","United States","edu"],
+["CRF Fellows Course 2027","2027-05-13","2027-05-16","Miami Beach, FL","United States","edu"],
+["PCR Fellows Course & Innovators Day","2027-05-17","2027-05-17","Paris","France","edu"],
+["EuroPCR 2027","2027-05-18","2027-05-21","Paris","France","cor",0,"","https://www.pcronline.com/Courses/EuroPCR"],
+["GEST 2027","2027-05-20","2027-05-23","New York, NY","United States","vas"],
+["Pacific Northwest Endovascular Conference","2027-05-27","2027-05-28","Seattle, WA","United States","vas"],
+["NCVH 2027 – New Cardiovascular Horizons","2027-06-01","2027-06-04","New Orleans, LA","United States","vas"],
+["Vascular Annual Meeting (VAM27)","2027-06-02","2027-06-05","San Diego, CA","United States","vas"],
+["CITIC 2027","2027-06-09","2027-06-11","Mexico City","Mexico","cor"],
+["CCC 2027","2027-06-15","2027-06-17","New York, NY","United States","cor"],
+["27th CTO Club (CCT)","2027-06-18","2027-06-19","Nagoya","Japan","cor",0,"","https://www.cct.gr.jp/ctoclub/"],
+["New York Valves 2027: The Structural Heart Summit","2027-06-23","2027-06-25","New York, NY","United States","str"],
+["CSI Frankfurt 2027","2027-06-30","2027-07-03","Frankfurt","Germany","str",0,"Dates from CI Today; CSI has not yet posted 2027 details."],
+["CTC 2027 – Anzhen Coronary Therapeutics & CTO-PCI Summit","2027-07-02","2027-07-04","Beijing","China","cor"],
+["SCCT 2027 Annual Scientific Meeting","2027-07-08","2027-07-11","Washington, DC","United States","hf"],
+["CVIT 2027","2027-07-15","2027-07-17","Tokyo","Japan","cor"],
+["SOLACI CACI 2027","2027-07-21","2027-07-23","Buenos Aires","Argentina","cor",0,"Latin America's largest IC congress; celebrates 50 years of coronary angioplasty.","https://solacicongress.org/en"],
+["Cardiovascular Innovations (CVI)","2027-07-30","2027-08-01","Austin, TX","United States","edu"],
+["AMP – Amputation Prevention Symposium","2027-08-05","2027-08-07","Boston, MA","United States","vas"],
+["CSANZ 2027 & ANZET","2027-08-05","2027-08-08","Auckland","New Zealand","gen",0,"","https://www.csanzasm.com"],
+["PICS 2027","2027-08-25","2027-08-28","Las Vegas, NV","United States","str"],
+["PALP – Advanced Limb Preservation","2027-08-26","2027-08-27","Philadelphia, PA","United States","vas"],
+["ESC Congress 2027","2027-08-27","2027-08-30","Milan","Italy","gen",0,"","https://www.escardio.org/events/congresses/esc-congress/future-destinations/"],
+["TCT Plus Middle East 2027","2027-09-02","2027-09-04","Riyadh","Saudi Arabia","cor",0,"","https://www.tctplusme.com/"],
+["NEVASH – New England Valve & Structural Heart","2027-09-10","2027-09-11","Boston, MA","United States","str"],
+["CCT 2027 – Complex Cardiovascular Therapeutics","2027-09-23","2027-09-25","Osaka","Japan","cor",0,"New city and month: Osaka in September (coronary/peripheral 23–24, surgical 24–25).","https://cct.gr.jp/meetings.html"],
+["PCR Rio Valves 2027","2027-09-23","2027-09-24","Rio de Janeiro","Brazil","str"],
+["CIRSE 2027","2027-09-25","2027-09-29","Milan","Italy","vas"],
+["VIVA 2027","2027-09-26","2027-09-29","Las Vegas, NV","United States","vas"],
+["New York Endovascular Summit","2027-10-07","2027-10-09","New York, NY","United States","vas"],
+["CSI Asia-Pacific 2027","2027-10-08","2027-10-10","Bangkok","Thailand","str"],
+["ACC Middle East 2027","2027-10-09","2027-10-11","Dubai","United Arab Emirates","gen"],
+["CVID 2027 – Implant Durability","2027-10-13","2027-10-15","Pacific Grove, CA","United States","str"],
+["GW-ICC 2027 – Great Wall Intl Congress of Cardiology","2027-10-14","2027-10-17","Beijing","China","gen"],
+["Brazilian Congress of Cardiology 2027","2027-10-14","2027-10-16","Rio de Janeiro","Brazil","gen"],
+["EuroCTO 2027 – 19th Experts Live CTO","2027-10-15","2027-10-16","Frankfurt","Germany","cor",0,"The annual Euro CTO Club meeting (Euro Dach CTO).","https://www.eurocto.eu/"],
+["TCT 2027","2027-10-18","2027-10-21","San Francisco, CA","United States","cor"],
+["CV Transforum Fall","2027-10-28","2027-10-30","Phoenix, AZ","United States","edu"],
+["GISE 2027 – Italian Interventional Cardiology Congress","2027-10-01","2027-10-31","Milan","Italy","cor",1,"Held each October in Milan; 2027 dates not yet published."],
+["AICT-AsiaPCR 2027","2027-10-01","2027-10-31","Singapore","Singapore","cor",1,"Official APSIC course, usually in October; 2027 dates not yet published."],
+["AHA Scientific Sessions 2027","2027-11-05","2027-11-08","Boston, MA","United States","gen"],
+["PCR London Valves 2027","2027-11-21","2027-11-23","London","United Kingdom","str",0,"","https://www.pcronline.com/Courses/PCR-London-Valves"],
+["ICI 2027 – Innovations in Cardiovascular Interventions","2027-12-01","2027-12-31","Tel Aviv","Israel","edu",1,"Held each December; 2027 dates not yet published."]
+].map((r,i)=>({id:i,n:r[0],s:pd(r[1]),e:pd(r[2]),c:r[3],k:r[4],cat:r[5],tbc:!!r[6],note:r[7]||"",url:r[8]||""}));
+
+function pd(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"],MS=MN.map(m=>m.slice(0,3));
+const $=id=>document.getElementById(id);
+const same=(a,b)=>a.getFullYear()==b.getFullYear()&&a.getMonth()==b.getMonth()&&a.getDate()==b.getDate();
+const fmt=e=>{if(e.tbc)return MN[e.s.getMonth()]+" · TBC";const a=e.s,b=e.e;return same(a,b)?`${MS[a.getMonth()]} ${a.getDate()}`:a.getMonth()==b.getMonth()?`${MS[a.getMonth()]} ${a.getDate()}–${b.getDate()}`:`${MS[a.getMonth()]} ${a.getDate()} – ${MS[b.getMonth()]} ${b.getDate()}`};
+const days=e=>e.tbc?"TBC":same(e.s,e.e)?`${e.s.getDate()}`:e.s.getMonth()==e.e.getMonth()?`${e.s.getDate()}–${e.e.getDate()}`:`${e.s.getDate()}–${MS[e.e.getMonth()]} ${e.e.getDate()}`;
+const cv=c=>`--c:var(--${c});--l:var(--${c}L);--d:var(--${c}D)`;
+
+/* ===== State ===== */
+const P=new URLSearchParams(location.search);
+let st={region:"all",view:"month",cats:Object.keys(CATS),country:"",q:""};
+try{const s=JSON.parse(localStorage.getItem("cath360Meetings")||"{}");Object.assign(st,s);if(!Array.isArray(st.cats)||!st.cats.length)st.cats=Object.keys(CATS)}catch(e){}
+if(P.get("region"))st.region=P.get("region");if(P.get("view"))st.view=P.get("view");
+const save=()=>{try{const{ym,...k}=st;localStorage.setItem("cath360Meetings",JSON.stringify(k))}catch(e){}};
+const now=new Date(),MIN=new Date(2026,11,1),MAX=new Date(2027,11,1);
+function startYM(){const h=location.hash.match(/^#m-(\d{4})-(\d{2})$/);if(h){const d=new Date(+h[1],+h[2]-1,1);if(d>=MIN&&d<=MAX)return d}
+ let d=new Date(now.getFullYear(),now.getMonth(),1);if(d<MIN||d>MAX)d=new Date(2027,0,1);
+ if(!E.some(e=>!e.tbc&&e.e>=now&&e.s.getMonth()==d.getMonth()&&e.s.getFullYear()==d.getFullYear()))d=new Date(d.getFullYear(),d.getMonth()+1,1);return d>MAX?MAX:d}
+st.ym=startYM();
+const isUS=e=>e.k=="United States";
+const base=()=>E.filter(e=>(st.region=="all"||(st.region=="us"?isUS(e):!isUS(e)))&&(!st.country||e.k==st.country)&&(!st.q.trim()||(e.n+" "+e.c+" "+e.k).toLowerCase().includes(st.q.trim().toLowerCase())));
+const vis=()=>base().filter(e=>st.cats.includes(e.cat)).sort((a,b)=>a.tbc-b.tbc||a.s-b.s||a.n.localeCompare(b.n));
+
+$("country").innerHTML+=[...new Set(E.map(e=>e.k))].sort().map(c=>`<option>${esc(c)}</option>`).join('');
+
+function cell(e){return `<button class="cell${e.tbc?' tbc':''}" data-id="${e.id}" style="${cv(e.cat)}"><span class="badge"><b>${MS[e.s.getMonth()]}</b><i>${esc(days(e))}</i></span><span><span class="top"><span class="ct">${CATS[e.cat]}</span>${e.tbc?'<span class="tbcb">Dates TBC</span>':''}</span><h3>${esc(e.n)}</h3><p class="loc">${esc(e.c)}${e.c==e.k?'':', '+esc(e.k)}</p></span></button>`}
+const feed=(l,msg)=>`<div class="feed">${l.length?l.map(cell).join(''):`<div class="empty">${msg||'No meetings match these filters.'}</div>`}</div>`;
+
+/* ===== Month ===== */
+function renderMonth(list){
+ const y=st.ym.getFullYear(),m=st.ym.getMonth(),mEnd=new Date(y,m+1,0);
+ const inM=list.filter(e=>!e.tbc&&e.s<=mEnd&&e.e>=new Date(y,m,1));
+ const starts=list.filter(e=>e.s.getMonth()==m&&e.s.getFullYear()==y);
+ const tb=starts.filter(e=>e.tbc).length;
+ $("mTitle").innerHTML=`${MN[m]} ${y}<small>${starts.length-tb} meeting${starts.length-tb==1?'':'s'}${tb?` + ${tb} TBC`:''}</small>`;
+ $("prev").disabled=st.ym<=MIN;$("next").disabled=st.ym>=MAX;
+ const ms=[];for(let d=new Date(MIN);d<=MAX;d=new Date(d.getFullYear(),d.getMonth()+1,1))ms.push(d);
+ $("strip").innerHTML=ms.map(d=>{const c=list.filter(e=>e.s.getMonth()==d.getMonth()&&e.s.getFullYear()==d.getFullYear()).length,on=d.getMonth()==m&&d.getFullYear()==y;return `<button data-ym="${d.getFullYear()}-${d.getMonth()}" class="${on?'on':''}" aria-current="${on}">${MS[d.getMonth()]} ${String(d.getFullYear()).slice(2)}<b>${c}</b></button>`}).join('');
+ const on=$("strip").querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});
+ const first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),weeks=Math.ceil((first.getDay()+mEnd.getDate())/7);
+ const MAXL=innerWidth<640?4:3,lanes=inM.slice().sort((a,b)=>a.s-b.s||(b.e-b.s)-(a.e-a.s));
+ let h=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="dow">${d}</div>`).join('');
+ for(let i=0;i<weeks*7;i++){
+  const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),evs=lanes.filter(e=>e.s<=d&&e.e>=d);
+  const shown=evs.slice(0,MAXL).map(e=>{const f=same(e.s,d),l=same(e.e,d)||d.getDay()==6,wk=d.getDay()==0&&!f;return `<button class="ev${f?' first':' cont'}${l?' last':''}${wk?' wk first':''}" data-id="${e.id}" style="${cv(e.cat)}" title="${esc(e.n)} · ${esc(e.c)}">${esc(e.n)}</button>`}).join('');
+  h+=`<div class="day${d.getMonth()!=m?' out':''}${same(d,now)?' today':''}"><span class="dn">${d.getDate()}</span>${shown}${evs.length>MAXL?`<button class="more" data-more="1">+${evs.length-MAXL} more</button>`:''}</div>`}
+ $("grid").innerHTML=h;
+ $("vMonthList").innerHTML=`<span class="mo">Starting in ${MN[m]}<span>${starts.length}</span></span>`+feed(starts,`No meetings start in ${MN[m]} with these filters.`);
+ history.replaceState(null,"",`#m-${y}-${String(m+1).padStart(2,'0')}`);
+}
+function renderList(list){
+ const g={};list.forEach(e=>{const k=e.s.getFullYear()*12+e.s.getMonth();(g[k]=g[k]||[]).push(e)});
+ const ks=Object.keys(g).map(Number).sort((a,b)=>a-b);
+ $("vList").innerHTML=ks.length?ks.map(k=>`<span class="mo">${MN[k%12]} ${Math.floor(k/12)}<span>${g[k].length}</span></span>`+feed(g[k])).join(''):feed([]);
+}
+function renderCountry(list){
+ const all={};E.filter(e=>(st.region=="all"||(st.region=="us"?isUS(e):!isUS(e)))&&st.cats.includes(e.cat)).forEach(e=>(all[e.k]=all[e.k]||[]).push(e));
+ const ks=Object.keys(all).sort((a,b)=>all[b].length-all[a].length||a.localeCompare(b));
+ $("cgrid").innerHTML=ks.map(k=>{const n=all[k].length,cs=Object.keys(CATS).map(c=>[c,all[k].filter(e=>e.cat==c).length]).filter(x=>x[1]);return `<button class="cbtn${st.country==k?' on':''}" data-c="${esc(k)}"><b>${n}</b>${esc(k)}<span class="cbar">${cs.map(([c,v])=>`<i style="--c:var(--${c});width:${v/n*100}%"></i>`).join('')}</span></button>`}).join('');
+ const by={};list.forEach(e=>(by[e.k]=by[e.k]||[]).push(e));
+ const show=st.country?[st.country]:ks.filter(k=>by[k]);
+ $("clist").innerHTML=show.length?show.map(k=>`<span class="mo">${esc(k)}<span>${(by[k]||[]).length}</span></span>`+feed(by[k]||[])).join(''):feed([]);
+}
+function render(){
+ const list=vis(),b=base();
+ document.querySelectorAll("[data-region]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.region==st.region));
+ document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-selected",x.dataset.view==st.view));
+ $("cats").innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="blob" data-cat="${k}" style="--c:var(--${k})" aria-pressed="${st.cats.includes(k)}" title="${v}">${SHORT[k]}<span class="n">${b.filter(e=>e.cat==k).length}</span></button>`).join('');
+ $("country").value=st.country;
+ $("vMonth").hidden=$("vMonthList").hidden=st.view!="month";$("vList").hidden=st.view!="list";$("vCountry").hidden=st.view!="country";
+ const conf=list.filter(e=>!e.tbc).length,nc=new Set(list.map(e=>e.k)).size;
+ $("sub").textContent=`${conf} meetings · ${nc} ${nc==1?'country':'countries'} · Dec 2026 – Dec 2027`;
+ if(st.view=="month")renderMonth(list);else if(st.view=="list")renderList(list);else renderCountry(list);
+ save();postH();
+}
+
+/* ===== Detail ===== */
+function openEv(id){
+ const e=E[id],ymd=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`,end=new Date(e.e.getFullYear(),e.e.getMonth(),e.e.getDate()+1);
+ const g=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.n)}&dates=${ymd(e.s)}/${ymd(end)}&location=${encodeURIComponent(e.c+", "+e.k)}&details=${encodeURIComponent("Interventional cardiology meeting · via Cath360")}`;
+ const site=e.url||`https://www.google.com/search?q=${encodeURIComponent(e.n.replace(/ –.*/,'')+" official site")}`;
+ $("dlgBody").innerHTML=`<div class="dh" style="${cv(e.cat)}"><small>${CATS[e.cat]}</small><h3>${esc(e.n)}</h3></div><button class="x" id="close" aria-label="Close">×</button><div class="db"><dl><dt>Dates</dt><dd>${esc(fmt(e))}, ${e.s.getFullYear()}</dd><dt>City</dt><dd>${esc(e.c)}</dd><dt>Country</dt><dd>${esc(e.k)}</dd></dl>${e.note?`<p class="note">${esc(e.note)}</p>`:''}<div class="acts"><a class="btn p" href="${esc(site)}" target="_blank" rel="noopener">${e.url?'Official site':'Find official site'}</a>${e.tbc?'':`<a class="btn" href="${esc(g)}" target="_blank" rel="noopener">Add to Google Calendar</a>`}</div></div>`;
+ const d=$("dlg");d.showModal();$("close").onclick=()=>d.close();
+}
+$("dlg").addEventListener("click",ev=>{if(ev.target.id=="dlg")$("dlg").close()});
+
+/* ===== Events ===== */
+document.addEventListener("click",ev=>{
+ const t=ev.target.closest("button");if(!t)return;
+ if(t.dataset.id!=null){openEv(+t.dataset.id);return}
+ if(t.dataset.region){st.region=t.dataset.region;render()}
+ else if(t.dataset.view){st.view=t.dataset.view;render()}
+ else if(t.dataset.cat){const c=t.dataset.cat;st.cats=st.cats.includes(c)?(st.cats.length==1?Object.keys(CATS):st.cats.filter(x=>x!=c)):[...st.cats,c];render()}
+ else if(t.dataset.ym){const[y,m]=t.dataset.ym.split('-').map(Number);st.ym=new Date(y,m,1);render()}
+ else if(t.dataset.c!=null){st.country=st.country==t.dataset.c?"":t.dataset.c;render()}
+ else if(t.dataset.more){$("vMonthList").scrollIntoView({behavior:"smooth"})}
+});
+$("prev").onclick=()=>{st.ym=new Date(st.ym.getFullYear(),st.ym.getMonth()-1,1);render()};
+$("next").onclick=()=>{st.ym=new Date(st.ym.getFullYear(),st.ym.getMonth()+1,1);render()};
+$("today").onclick=()=>{let d=new Date(now.getFullYear(),now.getMonth(),1);st.ym=d<MIN?MIN:d>MAX?MAX:d;st.view="month";render()};
+$("country").onchange=e=>{st.country=e.target.value;render()};
+$("q").oninput=e=>{st.q=e.target.value;render()};
+document.addEventListener("keydown",e=>{if(st.view!="month"||$("dlg").open||/INPUT|SELECT/.test(document.activeElement.tagName))return;if(e.key=="ArrowLeft"&&!$("prev").disabled)$("prev").click();if(e.key=="ArrowRight"&&!$("next").disabled)$("next").click()});
+addEventListener("hashchange",()=>{const d=startYM();if(+d!=+st.ym){st.ym=d;render()}});
+let rw=innerWidth;addEventListener("resize",()=>{if((rw<640)!=(innerWidth<640)&&st.view=="month")render();rw=innerWidth});
+function postH(){try{if(parent!==window)parent.postMessage({icCalHeight:document.documentElement.scrollHeight},"*")}catch(e){}}
+render();
+}
+</script>
+<!-- Cath360 hub bridge: full-screen on double-click, Esc, link handling. Loads only when hosted at cath360.com/meetings/ -->
+<script src="../bridge.js" onerror="this.remove()"></script>
+</body>
+</html>
