@@ -299,7 +299,7 @@ function renderMonth(list){
  $("prev").disabled=st.ym<=MIN;$("next").disabled=st.ym>=MAX;
  const ms=[];for(let d=new Date(MIN);d<=MAX;d=new Date(d.getFullYear(),d.getMonth()+1,1))ms.push(d);
  $("strip").innerHTML=ms.map(d=>{const c=list.filter(e=>e.s.getMonth()==d.getMonth()&&e.s.getFullYear()==d.getFullYear()).length,on=d.getMonth()==m&&d.getFullYear()==y;return `<button data-ym="${d.getFullYear()}-${d.getMonth()}" class="${on?'on':''}" aria-current="${on}">${MS[d.getMonth()]} ${String(d.getFullYear()).slice(2)}<b>${c}</b></button>`}).join('');
- const on=$("strip").querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});
+ const sp=$("strip"),on=sp.querySelector(".on");if(on)sp.scrollLeft=on.offsetLeft-sp.offsetLeft-(sp.clientWidth-on.offsetWidth)/2;
  const first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),weeks=Math.ceil((first.getDay()+mEnd.getDate())/7);
  const MAXL=innerWidth<640?4:3,lanes=inM.slice().sort((a,b)=>a.s-b.s||(b.e-b.s)-(a.e-a.s));
  let h=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="dow">${d}</div>`).join('');
@@ -356,7 +356,7 @@ document.addEventListener("click",ev=>{
  else if(t.dataset.cat){const c=t.dataset.cat;st.cats=st.cats.includes(c)?(st.cats.length==1?Object.keys(CATS):st.cats.filter(x=>x!=c)):[...st.cats,c];render()}
  else if(t.dataset.ym){const[y,m]=t.dataset.ym.split('-').map(Number);st.ym=new Date(y,m,1);render()}
  else if(t.dataset.c!=null){st.country=st.country==t.dataset.c?"":t.dataset.c;render()}
- else if(t.dataset.more){$("vMonthList").scrollIntoView({behavior:"smooth"})}
+ else if(t.dataset.more){window.scrollTo({top:$("vMonthList").getBoundingClientRect().top+scrollY-70,behavior:"smooth"})}
 });
 $("prev").onclick=()=>{st.ym=new Date(st.ym.getFullYear(),st.ym.getMonth()-1,1);render()};
 $("next").onclick=()=>{st.ym=new Date(st.ym.getFullYear(),st.ym.getMonth()+1,1);render()};
