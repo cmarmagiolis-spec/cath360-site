@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cath360 Quiz Battle</title>
-<meta name="claude:search" content="Cath360 Quiz Battle is a phone-style trivia battle game for interventional cardiologists and fellows. Players pick categories and answer timed multiple-choice questions against practice bots, challenge a colleague by link, or run a group tournament. Bright yellow and teal arcade look, like a mobile quiz duel.">
+<meta name="claude:search" content="Cath360 Quiz Battle is a phone-style trivia battle game for interventional cardiologists and fellows. Players pick a topic and answer timed multiple-choice questions against practice bots, challenge a colleague by link, or run a group tournament. Bright yellow and teal arcade look, like a mobile quiz duel.">
 <meta name="apple-mobile-web-app-title" content="Cath360 Quiz">
 <meta name="theme-color" content="#ffd60a">
 <link rel="manifest" href="manifest.json">
@@ -89,6 +89,9 @@ header{position:sticky;top:0;z-index:5;background:var(--y);border-bottom:4px sol
 .watch::before{content:"";position:absolute;top:-11px;width:14px;height:9px;background:var(--ink);border-radius:3px}
 .watch b{width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font:900 15px/1 Nunito}
 .opptick{margin:12px 14px 0;text-align:center;font-weight:900;color:#06363a;min-height:24px}
+.why{margin:4px 14px 0;background:#fffdf3;border:3px solid var(--ink);border-radius:12px;padding:10px 14px;box-shadow:2px 3px 0 rgba(0,0,0,.35)}
+.why b{font-weight:900}.why p{margin:4px 0 0;font-size:16px}
+.see{margin-top:10px;background:#fff}.band{scroll-margin-top:84px}#rev{margin-top:10px}
 /* result & review */
 .res{text-align:center}.res h2{font-size:44px;margin:4px 0}
 .score{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
@@ -183,7 +186,7 @@ const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const today=()=>ymd(new Date());
 const lvl=p=>Math.min(99,1+Math.floor(p/PER));
 const ini=n=>String(n).replace(/^Dr\. /,'').replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+|(?=[A-Z])/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
-let T=null,G=null,pickSel=[],opp=null,tab='all',P=null,TN=null,afterName=null;
+let T=null,G=null,opp=null,tab='all',P=null,TN=null,afterName=null;
 const named=()=>S.name&&S.name!='You';
 
 // ===== Creator details =====
@@ -312,21 +315,13 @@ function opps(){
  <button class="opp" data-act="chal"><span class="av" style="--c:#2f7de1">+</span><span><b>A real colleague</b><small>Send a challenge by text or email</small></span><span class="go">▶</span></button>`);
 }
 function pick(){
- show(head(true)+`<div class="band"><h2 class="ttl">Pick 2 categories</h2></div>
- <div class="vs" style="grid-template-columns:auto 1fr"><span class="av" style="--c:${opp.c}">${esc(ini(opp.n))}</span><span>vs <b>${esc(opp.n)}</b> · L${opp.lv}<br><small>They pick 2 more. 8 questions, ${SECS} s each.</small></span></div>
- <div class="grid9">${CATS.map(c=>`<button class="blob${/\w{11,}/.test(c.n)?' lw':''}${pickSel.includes(c.id)?' sel':''}" style="--c:${c.c}" data-act="cat" data-v="${c.id}" aria-pressed="${pickSel.includes(c.id)}">${esc(c.n)}</button>`).join('')}</div>
- <button class="btn big" data-act="reveal" ${pickSel.length<2?'disabled':''}>${pickSel.length<2?`Choose ${2-pickSel.length} more`:'Play!'}</button>`);
+ show(head(true)+`<div class="band"><h2 class="ttl">Pick a topic</h2></div>
+ <div class="vs" style="grid-template-columns:auto 1fr"><span class="av" style="--c:${opp.c}">${esc(ini(opp.n))}</span><span>vs <b>${esc(opp.n)}</b> · L${opp.lv}<br><small>8 questions, ${SECS} s each. Tap a topic to start.</small></span></div>
+ <div class="grid9">${CATS.map(c=>`<button class="blob${/\w{11,}/.test(c.n)?' lw':''}" style="--c:${c.c}" data-act="cat" data-v="${c.id}">${esc(c.n)}</button>`).join('')}</div>
+ <button class="btn big" data-act="mix">Surprise me</button>
+ <p class="note">Surprise me mixes questions from four topics.</p>`);
 }
-function reveal(){
- const bp=shuf(CATS.filter(c=>!pickSel.includes(c.id))).slice(0,2).map(c=>c.id);
- const cats=[pickSel[0],bp[0],pickSel[1],bp[1]];
- const qs=cats.flatMap(id=>shuf(Q.filter(q=>q[0]==id)).slice(0,2)).map(mkQ);
- G={mode:'duel',opp,cats,qs,i:0,me:[],bot:[]};
- show(head(true)+`<div class="band"><h2 class="ttl">Battle topics</h2></div>
- <div class="grid9">${cats.map((id,k)=>`<div class="blob${/\w{11,}/.test(CM[id].n)?' lw':''}" style="--c:${CM[id].c}"><span class="tag">${k%2?esc(opp.n.split(' ').pop()):'You'}</span>${esc(CM[id].n)}</div>`).join('')}</div>
- <p class="note">4 rounds × 2 questions. Most correct wins; on a tie, the faster total time wins.</p>
- <button class="btn big" data-act="start">Start</button>`);
-}
+function duel(rows){G={mode:'duel',opp,qs:rows.map(mkQ),i:0,me:[],bot:[]};play()}
 function mkQ(r){const o=shuf(r[2].map((t,i)=>({t,ok:i==0})));return{cat:r[0],q:r[1],o,k:o.findIndex(x=>x.ok),x:r[3],right:r[2][0],src:r[5]||'',id:r[4]}}
 function practice(id){G={mode:'prac',cats:[id],qs:shuf(Q.filter(q=>q[0]==id)).slice(0,8).map(mkQ),i:0,me:[],bot:[]};play()}
 function pips(arr,n,cur,cls){return `<div class="pips ${cls||''}" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${[...Array(n)].map((_,i)=>`<i class="${arr[i]?arr[i].ok?'ok':'no':i==cur?'cur':''}"></i>`).join('')}</div>`}
@@ -337,7 +332,7 @@ function play(){
  show(head(true)+(vs?`<div class="vs"><div class="side"><span class="av" style="--c:#3bb54a">${esc(ini(named()?S.name:'You'))}</span><div><b>You</b><span id="ms">${sc(G.me)}</span></div></div><span class="vsx">VS</span><div class="side r"><span class="av" style="--c:${G.opp.c}">${esc(ini(G.opp.n))}</span><div><b>${esc(G.opp.n)}</b><span id="os">${sc(G.bot)}</span></div></div></div>`:
   G.mode=='pnp'||G.mode=='tour'||G.mode=='chal'?`<div class="vs" style="grid-template-columns:auto 1fr"><span class="av" style="--c:#3bb54a">${esc(ini(who=='You'?(named()?S.name:'You'):who))}</span><span><b>${esc(who=='You'?(named()?S.name:'You'):who)}</b> · ${G.mode=='pnp'?`Player ${P.cur+1} of ${P.names.length}`:G.mode=='tour'?esc(TN.name):'Setting the challenge'}</span></div>`:'')+
  pips(G.me,n,G.i)+(vs?pips(G.bot,n,-1,'p2'):'')+
- `<div class="cat" style="--c:${c.c}"><span>${esc(c.n)}</span><small>${G.mode=='duel'?`Round ${Math.floor(G.i/2)+1}/4 · `:''}Q ${G.i+1}/${n}</small></div>
+ `<div class="cat" style="--c:${c.c}"><span>${esc(c.n)}</span><small>Q ${G.i+1}/${n}</small></div>
  <div class="qcard">${esc(q.q)}</div>
  <div class="ans">${q.o.map((o,i)=>`<button class="a${o.t.length>48?' long':''}" data-act="ans" data-v="${i}">${esc(o.t)}</button>`).join('')}<div class="watch" id="w"><b id="ws">${SECS}</b></div></div>
  <div class="opptick" id="ot"></div>`);
@@ -358,10 +353,15 @@ function answer(i){
  }else if(G.mode=='resp'){const bok=G.script[G.i];G.bot.push({ok:bok,t:0});msg+=` · ${G.opp.n} ${bok?'✓':'✗'}`}
  if(G.bot.length){document.getElementById('ms').textContent=G.me.filter(x=>x.ok).length;document.getElementById('os').textContent=G.bot.filter(x=>x.ok).length}
  document.getElementById('ot').textContent=msg;save();
- setTimeout(()=>{G.i++;G.i<G.qs.length?play():result()},ok?1300:2000);
+ // Players sharing one device answer the same questions in turn, so their explanations wait until the end.
+ if(G.mode=='pnp'){const g=G;setTimeout(()=>{if(G===g)next()},ok?1300:2000);return}
+ document.getElementById('ot').insertAdjacentHTML('afterend',`<section class="why"><b>Why: ${esc(q.right)}</b><p>${esc(q.x)}</p></section>
+ <button class="btn big" data-act="next">${G.i+1<G.qs.length?'Next':'See results'}</button>`);
+ const nb=app.querySelector('[data-act=next]');nb.focus({preventScroll:true});nb.scrollIntoView({block:'nearest'});
 }
+function next(){if(!G||!G.lock)return;G.i++;G.i<G.qs.length?play():result()}
 function review(){
- return `<div class="band"><h2 class="ttl">Review</h2></div>`+G.qs.map((q,k)=>{const m=G.me[k],c=CM[q.cat]||{n:q.cat,c:'#555'};return `<details class="rev"${m.ok?'':' open'}><summary><span class="mk ${m.ok?'ok':'no'}">${m.ok?'✓':'✗'}</span><span><span class="chip" style="--c:${c.c}">${esc(c.n)}</span>${esc(q.q)}</span></summary>
+ return `<div class="band"><h2 class="ttl">Explanations</h2></div><p class="note" id="rev">Tap a question to open or close its explanation.</p>`+G.qs.map((q,k)=>{const m=G.me[k],c=CM[q.cat]||{n:q.cat,c:'#555'};return `<details class="rev"${m.ok?'':' open'}><summary><span class="mk ${m.ok?'ok':'no'}">${m.ok?'✓':'✗'}</span><span><span class="chip" style="--c:${c.c}">${esc(c.n)}</span>${esc(q.q)}</span></summary>
  <p><b>Answer:</b> ${esc(q.right)}${m.ok?'':` · <b>You:</b> ${m.i<0?'no answer':esc(q.o[m.i].t)}`}</p><p>${esc(q.x)}</p>${q.src?`<p class="srcl">Source: ${esc(q.src)}</p>`:''}</details>`}).join('');
 }
 function earn(me,left,bonus){const e=me*10+Math.round(left/4)+(bonus?50:0);S.pts+=e;S.log[today()]=(S.log[today()]||0)+e;S.seen+=G.qs.length;return e}
@@ -379,7 +379,7 @@ function result(){
  save();
  show(head(true)+`<section class="panel res"><h2 class="ttl">${duel?(win?'Victory!':'Defeat'):'Practice done'}</h2>
  ${duel?`<div class="score"><div>You<b>${me}/${n}</b>${mt.toFixed(1)} s</div><div>${esc(G.opp.n)}<b>${bot}/${n}</b>${btm.toFixed(1)} s</div></div>${me==bot?'<p>Tie on answers, so speed decided it.</p>':''}`:`<div class="score" style="grid-template-columns:1fr"><div>${esc(CM[G.cats[0]].n)}<b>${me}/${n}</b>${mt.toFixed(1)} s</div></div>`}
- <p style="font-weight:900;margin:10px 0 0">+${earned} pts · Level ${lvl(S.pts)}</p></section>
+ <p style="font-weight:900;margin:10px 0 0">+${earned} pts · Level ${lvl(S.pts)}</p><button class="mini see" data-act="seerev">See explanations ↓</button></section>
  <div class="two">${duel?`<button class="btn" data-act="again">Rematch</button>`:`<button class="btn" data-act="prac" data-v="${G.cats[0]}">Again</button>`}<button class="btn" data-act="home">Home</button></div>
  <button class="btn big blue" data-act="chalsame">Challenge a colleague to these 8</button>${review()}`);
 }
@@ -394,7 +394,7 @@ function chalDone(me,mt,left){
  const e=earn(me,left,false);S.games++;S.correct+=me;S.high=Math.max(S.high,e);save();
  const code=['c','1',hx(S.name),me,tenths(G.me),mask(G.me),...G.qs.map(q=>q.id)].join('-');
  show(head(true)+`<section class="panel res"><h2 class="ttl">Challenge set!</h2>
- <div class="score" style="grid-template-columns:1fr"><div>Score to beat<b>${me}/${G.qs.length}</b>${mt.toFixed(1)} s</div></div><p style="font-weight:900;margin:10px 0 0">+${e} pts</p></section>
+ <div class="score" style="grid-template-columns:1fr"><div>Score to beat<b>${me}/${G.qs.length}</b>${mt.toFixed(1)} s</div></div><p style="font-weight:900;margin:10px 0 0">+${e} pts</p><button class="mini see" data-act="seerev">See explanations ↓</button></section>
  ${sharebox('Send your challenge','They play the same 8 questions and the link shows who won.',`${S.name} scored ${me}/8 on ${CFG.app}. Can you beat me? Play the same 8 questions:`,linkFor(code))}
  <div class="two"><button class="btn" data-act="chal">New challenge</button><button class="btn" data-act="home">Home</button></div>${review()}`);
 }
@@ -416,7 +416,7 @@ function respDone(me,mt,left){
  const code=['r','1',hx(c.n),c.ok,c.t,c.m,hx(mine.n),mine.ok,mine.t,mine.m,...G.qs.map(q=>q.id)].join('-');
  show(head(true)+`<section class="panel res"><h2 class="ttl">${v>0?'You win!':v<0?`${esc(c.n)} wins`:'Dead heat!'}</h2>
  <div class="score"><div>You<b>${me}/${G.qs.length}</b>${(mine.t/10).toFixed(1)} s</div><div>${esc(c.n)}<b>${c.ok}/${G.qs.length}</b>${(c.t/10).toFixed(1)} s</div></div>
- ${me==c.ok&&v!=0?'<p>Tie on answers, so speed decided it.</p>':''}<p style="font-weight:900;margin:10px 0 0">+${e} pts</p></section>
+ ${me==c.ok&&v!=0?'<p>Tie on answers, so speed decided it.</p>':''}<p style="font-weight:900;margin:10px 0 0">+${e} pts</p><button class="mini see" data-act="seerev">See explanations ↓</button></section>
  ${sharebox(`Send your result to ${c.n}`,'They open the link and see the head-to-head.',`${v>0?'I beat you':v<0?'You win this one':"It's a tie"}: ${me}/8 vs your ${c.ok}/8 on ${CFG.app}. See the result:`,linkFor(code))}
  <div class="two"><button class="btn blue" data-act="chal">Challenge back</button><button class="btn" data-act="home">Home</button></div>${review()}`);
 }
@@ -458,7 +458,7 @@ function pnpDone(me,mt){
  if(P.cur<P.names.length){pnpPass();return}
  const st=P.res.slice().sort(better);const medal=['🥇','🥈','🥉'];
  show(head(true)+`<div class="band"><h2 class="ttl">Final standings</h2></div>
- <section class="panel res"><h2 class="ttl">${esc(st[0].n)} wins!</h2></section>
+ <section class="panel res"><h2 class="ttl">${esc(st[0].n)} wins!</h2><button class="mini see" data-act="seerev">See explanations ↓</button></section>
  <div class="stand">${st.map((e,i)=>`<div class="st"><b>${medal[i]||i+1}</b><span>${esc(e.n)}</span><span class="pts">${e.ok}/${P.rows.length} · ${(e.t/10).toFixed(1)} s</span></div>`).join('')}</div>
  <div class="two"><button class="btn red" data-act="pnprematch">Rematch</button><button class="btn" data-act="home">Home</button></div>${review()}`);
 }
@@ -492,7 +492,7 @@ function tourDone(me,mt,left){
  if(!old)TN.ent.push(mine);else if(better(mine,old)<0){old.ok=mine.ok;old.t=mine.t}
  TN.ent=TN.ent.sort(better).slice(0,30);const rank=TN.ent.findIndex(x=>x.n==mine.n)+1;
  show(head(true)+`<div class="band"><h2 class="ttl">${esc(TN.name)}</h2></div>
- <section class="panel res"><h2 class="ttl">${me}/${TN.ids.length}</h2><p style="margin:0;font-weight:900">${(mine.t/10).toFixed(1)} s · ${rank?`#${rank} of ${TN.ent.length}`:''} · +${e} pts</p></section>
+ <section class="panel res"><h2 class="ttl">${me}/${TN.ids.length}</h2><p style="margin:0;font-weight:900">${(mine.t/10).toFixed(1)} s · ${rank?`#${rank} of ${TN.ent.length}`:''} · +${e} pts</p><button class="mini see" data-act="seerev">See explanations ↓</button></section>
  ${sharebox('Post the updated standings','Send this link back to the group so the next player sees your score.',`${S.name} scored ${me}/${TN.ids.length} in "${TN.name}" on ${CFG.app}. Your turn, standings inside:`,linkFor(tCode(TN)))}
  ${standings(TN,S.name)}
  <div class="two"><button class="btn" data-act="tour">Tournaments</button><button class="btn" data-act="home">Home</button></div>${review()}`);
@@ -515,13 +515,15 @@ app.addEventListener('click',e=>{
   case 'home':clearHash();G=null;home();break;
   case 'topics':topics();break;
   case 'opps':opps();break;
-  case 'rand':need(()=>{opp=BOTS[Math.floor(Math.random()*BOTS.length)];pickSel=[];pick()});break;
-  case 'opp':need(()=>{opp=BOTS[+v];pickSel=[];pick()});break;
-  case 'cat':pickSel=pickSel.includes(v)?pickSel.filter(x=>x!=v):pickSel.length<2?[...pickSel,v]:[pickSel[1],v];pick();break;
-  case 'reveal':reveal();break;
+  case 'rand':need(()=>{opp=BOTS[Math.floor(Math.random()*BOTS.length)];pick()});break;
+  case 'opp':need(()=>{opp=BOTS[+v];pick()});break;
+  case 'cat':duel(shuf(Q.filter(r=>r[0]==v)).slice(0,8));break;
+  case 'mix':duel(pickRows(8));break;
+  case 'next':next();break;
+  case 'seerev':app.querySelector('#rev')?.previousElementSibling.scrollIntoView({behavior:'smooth',block:'start'});break;
   case 'start':play();break;
   case 'ans':answer(+v);break;
-  case 'again':pickSel=[];pick();break;
+  case 'again':pick();break;
   case 'prac':need(()=>practice(v));break;
   case 'tab':tab=v;home();break;
   case 'about':about();break;

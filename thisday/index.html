@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>This Day in Cardiology</title>
-<meta name="claude:search" content="A daily cardiology history feed: each day of the year shows one post about an interventional cardiology pioneer, a device or procedure first, a landmark trial or a cardiology legend, with a small picture that links to its Wikipedia article or a PubMed search link. Teal app-style design with coloured category circles, a week strip and a searchable month-by-month archive. Also called On This Day in Cardiology or a cardiology history calendar.">
+<meta name="claude:search" content="A daily cardiology history post: today\'s story about an interventional cardiology pioneer, a device or procedure first, a landmark trial or a cardiology legend, with a picture that links to Wikipedia or a PubMed search. The past seven days stay open to catch up, and a teaser hints at tomorrow. Also called On This Day in Cardiology.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -87,39 +87,23 @@ header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-
 .wk span{display:block;font:700 13px/1.3 "Plus Jakarta Sans";margin-top:2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .wk.on{outline:4px solid #fff;outline-offset:1px}
 </style>
-<div class="band"><h2 class="ttl">The week ahead</h2></div>
+<div class="tease" id="tease" hidden><span class="lock" aria-hidden="true">🔒</span><span><b id="tzt"></b><small>Come back tomorrow to see it.</small></span></div>
+<div class="band"><h2 class="ttl">Catch up: the past 7 days</h2></div>
 <div class="week" id="week"></div>
 
 <style>
-.circles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:16px 10px 4px}
-.circ{position:relative;aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.6) 0 12%,transparent 34%),var(--c);box-shadow:inset -5px -7px 0 rgba(0,0,0,.18),3px 4px 0 rgba(0,0,0,.35);display:grid;place-items:center;padding:2px;text-align:center;font:800 clamp(10px,2.9vw,13.5px)/1.1 "Plus Jakarta Sans";color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);transition:transform .12s}
-.circ[aria-pressed=true]{transform:scale(1.1);outline:4px solid #fff;outline-offset:2px}
-.circ .n{position:absolute;top:-9px;right:-5px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:0 6px;font:800 11px/1.4 "Plus Jakarta Sans";color:var(--ink);text-shadow:none}
-.tools{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;padding:12px 12px 0}
-.tools input,.tools select{width:100%;min-height:46px;border:3px solid var(--ink);border-radius:12px;padding:0 12px;font:600 16px "Plus Jakarta Sans";background:#fff;color:var(--ink)}
-.list{padding:4px 12px 0}
-.row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;background:var(--l);border:3px solid var(--ink);border-radius:14px;padding:8px 10px;margin-top:10px;box-shadow:2px 3px 0 rgba(0,0,0,.3)}
-.row .dt{width:56px;height:56px;border-radius:50%;background:var(--c);border:3px solid var(--ink);display:grid;place-items:center;color:#fff;font:800 12px/1.05 "Plus Jakarta Sans";text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.4)}
-.row .dt big{display:block;font-size:18px}
-.row b{display:block;font:800 15px/1.25 "Plus Jakarta Sans"}
-.row small{font:600 12.5px "Plus Jakarta Sans";color:#4a4a55}
-.empty{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:20px;text-align:center;margin-top:12px;font-weight:700}
+.tease{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin:14px 12px 0;background:#fff;border:3px dashed var(--ink);border-radius:16px;padding:12px 14px}
+.tease[hidden]{display:none}.tease .lock{font-size:26px}
+.tease b{display:block;font:800 17px/1.25 "Plus Jakarta Sans"}.tease small{font:600 14px "Plus Jakarta Sans";color:#4a4a55}
+.ib[disabled]{opacity:.35;cursor:default}
 .note{font-size:12.5px;color:#063a3e;text-align:center;margin:16px 18px 0;font-weight:700}
 </style>
-<div class="band"><h2 class="ttl">Browse the year</h2></div>
-<div class="circles" id="cats" role="toolbar" aria-label="Filter by category"></div>
-<div class="tools">
-  <input id="q" type="search" placeholder="Search: Gruentzig, TAVR, FFR…" aria-label="Search posts">
-  <select id="month" aria-label="Month"></select>
-</div>
-<div class="list" id="list"></div>
-<p class="note">One story for every day of the year. Tap the picture for Wikipedia; other stories link to a PubMed search. "From the archives" posts mark events whose exact day isn't documented.</p>
+<p class="note">A new story every day. Tap the picture for Wikipedia; other stories link to a PubMed search. "From the archives" posts mark events whose exact day isn't documented.</p>
 
 </div>
 <script>
 {
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const CAT={P:'Pioneers',F:'Firsts',T:'Trials',L:'Legends'};
 const KIND={P:'Interventional pioneer',F:'Device or procedure first',T:'Landmark trial',L:'Cardiology legend'};
 const ICON={
  P:'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M6 56 C20 50 18 30 30 26 S46 12 58 8"/><circle cx="58" cy="8" r="3" fill="#fff"/><path d="M10 44 l8 8"/></svg>',
@@ -129,7 +113,9 @@ const ICON={
 };
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const $=id=>document.getElementById(id);
-let P=[],idx={},cur='',todayKey='',cat='All';
+const BACK=7; // how many past days stay open; future days are never shown
+const TEASE={P:'an interventional pioneer',F:'a device or procedure first',T:'a landmark trial',L:'a cardiology legend'};
+let P=[],idx={},cur='',todayKey='';
 const pad=n=>String(n).padStart(2,'0');
 const label=k=>MON[+k.slice(0,2)-1]+' '+(+k.slice(3));
 const short=k=>MON[+k.slice(0,2)-1].slice(0,3)+' '+(+k.slice(3));
@@ -148,8 +134,10 @@ function showWiki(o,k){
 }
 function keyFor(d){let k=pad(d.getMonth()+1)+'-'+pad(d.getDate());return k==='02-29'?'02-28':k}
 function shift(k,n){const i=P.findIndex(o=>o.d===k);return P[(i+n+P.length)%P.length].d}
+const openDays=()=>[...Array(BACK+1)].map((_,i)=>shift(todayKey,-i));
 function show(k,push){
- const o=idx[k];if(!o)return;cur=k;
+ const o=idx[k],days=openDays();if(!o||!days.includes(k))return;cur=k;
+ $('next').disabled=k===todayKey;$('prev').disabled=k===days[BACK];
  const post=$('post');post.className='post c-'+o.c;
  $('yr').textContent=o.y;
  $('md').textContent=o.p==='d'?label(k):(o.p==='m'?'This month · '+MON[+k.slice(0,2)-1]:'From the archives');
@@ -163,37 +151,22 @@ function show(k,push){
  if(push!==false){try{history.replaceState(null,'','#d-'+k)}catch(e){}}
 }
 function renderWeek(){
- let k=todayKey,h='';
- for(let i=0;i<7;i++){const o=idx[k];h+=`<button class="wk c-${o.c}${k===cur?' on':''}" data-k="${k}"><b>${i===0?'Today':short(k)}</b><span>${esc(o.t)}</span></button>`;k=shift(k,1)}
- $('week').innerHTML=h;
+ $('week').innerHTML=openDays().map((k,i)=>{const o=idx[k];return `<button class="wk c-${o.c}${k===cur?' on':''}" data-k="${k}"><b>${i===0?'Today':i===1?'Yesterday':short(k)}</b><span>${esc(o.t)}</span></button>`}).join('');
 }
-function renderCats(){
- $('cats').innerHTML=['All','P','F','T','L'].map(c=>`<button class="circ${c==='All'?'':' c-'+c}" style="${c==='All'?'--c:#0b4f56':''}" data-c="${c}" aria-pressed="${cat===c}">${c==='All'?'All':CAT[c]}<span class="n">${c==='All'?P.length:P.filter(o=>o.c===c).length}</span></button>`).join('');
-}
-function renderList(){
- const q=$('q').value.trim().toLowerCase(),m=$('month').value;
- let L=P.filter(o=>(cat==='All'||o.c===cat)&&(m==='all'||o.d.slice(0,2)===m));
- if(q)L=L.filter(o=>(o.t+' '+o.b+' '+o.y).toLowerCase().includes(q));
- $('list').innerHTML=L.length?L.slice(0,200).map(o=>`<button class="row c-${o.c}" data-k="${o.d}"><span class="dt">${MON[+o.d.slice(0,2)-1].slice(0,3)}<big>${+o.d.slice(3)}</big></span><span><b>${esc(o.t)}</b><small>${o.y} · ${CAT[o.c]}</small></span></button>`).join(''):'<div class="empty">No posts match.</div>';
-}
-function goto(k){show(k);window.scrollTo({top:0,behavior:'smooth'})}
 $('prev').addEventListener('click',()=>show(shift(cur,-1)));
 $('next').addEventListener('click',()=>show(shift(cur,1)));
 $('toToday').addEventListener('click',()=>show(todayKey));
 $('week').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)show(b.dataset.k)});
-$('list').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)goto(b.dataset.k)});
-$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;renderCats();renderList()});
-$('q').addEventListener('input',renderList);$('month').addEventListener('change',renderList);
-document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowLeft')show(shift(cur,-1));if(e.key==='ArrowRight')show(shift(cur,1))});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(shift(cur,-1));if(e.key==='ArrowRight')show(shift(cur,1))});
 window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#d-(\d\d-\d\d)$/);if(m&&idx[m[1]])show(m[1],false)});
 const now=new Date();todayKey=keyFor(now);
-$('month').innerHTML='<option value="all">All months</option>'+MON.map((n,i)=>`<option value="${pad(i+1)}">${n}</option>`).join('');
-$('month').value=pad(now.getMonth()+1);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&keyFor(new Date())!==todayKey)location.reload()});
 fetch('posts.json').then(r=>r.json()).then(rows=>{
  P=rows.map(r=>({d:r[0],y:r[1],c:r[2],p:r[3],t:r[4],b:r[5],u:r[6]}));
  P.forEach(o=>idx[o.d]=o);
  const m=location.hash.match(/^#d-(\d\d-\d\d)$/);
- renderCats();show(m&&idx[m[1]]?m[1]:todayKey,false);renderList();
+ show(m&&openDays().includes(m[1])?m[1]:todayKey,false);
+ $('tzt').textContent='Tomorrow: '+TEASE[idx[shift(todayKey,1)].c];$('tease').hidden=false;
 }).catch(()=>{$('ptitle').textContent='The stories could not be loaded. Please refresh.'});
 }
 </script>
