@@ -316,12 +316,21 @@ function opps(){
 }
 function pick(){
  show(head(true)+`<div class="band"><h2 class="ttl">Pick a topic</h2></div>
- <div class="vs" style="grid-template-columns:auto 1fr"><span class="av" style="--c:${opp.c}">${esc(ini(opp.n))}</span><span>vs <b>${esc(opp.n)}</b> · L${opp.lv}<br><small>8 questions, ${SECS} s each. Tap a topic to start.</small></span></div>
+ <div class="vs" style="grid-template-columns:auto 1fr"><span class="av" style="--c:${opp.c}">${esc(ini(opp.n))}</span><span>vs <b>${esc(opp.n)}</b> · L${opp.lv}<br><small>You pick 1 topic, 1 more is random, and they pick 2.</small></span></div>
  <div class="grid9">${CATS.map(c=>`<button class="blob${/\w{11,}/.test(c.n)?' lw':''}" style="--c:${c.c}" data-act="cat" data-v="${c.id}">${esc(c.n)}</button>`).join('')}</div>
  <button class="btn big" data-act="mix">Surprise me</button>
- <p class="note">Surprise me mixes questions from four topics.</p>`);
+ <p class="note">Surprise me picks your topic for you. 8 questions, ${SECS} s each.</p>`);
 }
-function duel(rows){G={mode:'duel',opp,qs:rows.map(mkQ),i:0,me:[],bot:[]};play()}
+// Four topics, 2 questions each: the player's pick, one random, and two from the opponent.
+function duel(mine){
+ const [rnd,b1,b2]=shuf(CATS.map(c=>c.id).filter(id=>id!=mine)),bot=opp.n.split(' ').pop();
+ const cats=[[mine,'You'],[b1,bot],[rnd,'Random'],[b2,bot]];
+ G={mode:'duel',opp,qs:cats.flatMap(([id])=>shuf(Q.filter(q=>q[0]==id)).slice(0,2)).map(mkQ),i:0,me:[],bot:[],lock:true};
+ show(head(true)+`<div class="band"><h2 class="ttl">Battle topics</h2></div>
+ <div class="grid9" style="grid-template-columns:repeat(2,minmax(0,140px));justify-content:center">${cats.map(([id,who])=>`<div class="blob${/\w{11,}/.test(CM[id].n)?' lw':''}" style="--c:${CM[id].c}"><span class="tag">${esc(who)}</span>${esc(CM[id].n)}</div>`).join('')}</div>
+ <p class="note">4 rounds × 2 questions. Most correct wins; on a tie, the faster total time wins.</p>
+ <button class="btn big" data-act="start">Start</button>`);
+}
 function mkQ(r){const o=shuf(r[2].map((t,i)=>({t,ok:i==0})));return{cat:r[0],q:r[1],o,k:o.findIndex(x=>x.ok),x:r[3],right:r[2][0],src:r[5]||'',id:r[4]}}
 function practice(id){G={mode:'prac',cats:[id],qs:shuf(Q.filter(q=>q[0]==id)).slice(0,8).map(mkQ),i:0,me:[],bot:[]};play()}
 function pips(arr,n,cur,cls){return `<div class="pips ${cls||''}" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${[...Array(n)].map((_,i)=>`<i class="${arr[i]?arr[i].ok?'ok':'no':i==cur?'cur':''}"></i>`).join('')}</div>`}
@@ -332,7 +341,7 @@ function play(){
  show(head(true)+(vs?`<div class="vs"><div class="side"><span class="av" style="--c:#3bb54a">${esc(ini(named()?S.name:'You'))}</span><div><b>You</b><span id="ms">${sc(G.me)}</span></div></div><span class="vsx">VS</span><div class="side r"><span class="av" style="--c:${G.opp.c}">${esc(ini(G.opp.n))}</span><div><b>${esc(G.opp.n)}</b><span id="os">${sc(G.bot)}</span></div></div></div>`:
   G.mode=='pnp'||G.mode=='tour'||G.mode=='chal'?`<div class="vs" style="grid-template-columns:auto 1fr"><span class="av" style="--c:#3bb54a">${esc(ini(who=='You'?(named()?S.name:'You'):who))}</span><span><b>${esc(who=='You'?(named()?S.name:'You'):who)}</b> · ${G.mode=='pnp'?`Player ${P.cur+1} of ${P.names.length}`:G.mode=='tour'?esc(TN.name):'Setting the challenge'}</span></div>`:'')+
  pips(G.me,n,G.i)+(vs?pips(G.bot,n,-1,'p2'):'')+
- `<div class="cat" style="--c:${c.c}"><span>${esc(c.n)}</span><small>Q ${G.i+1}/${n}</small></div>
+ `<div class="cat" style="--c:${c.c}"><span>${esc(c.n)}</span><small>${G.mode=='duel'?`Round ${Math.floor(G.i/2)+1}/4 · `:''}Q ${G.i+1}/${n}</small></div>
  <div class="qcard">${esc(q.q)}</div>
  <div class="ans">${q.o.map((o,i)=>`<button class="a${o.t.length>48?' long':''}" data-act="ans" data-v="${i}">${esc(o.t)}</button>`).join('')}<div class="watch" id="w"><b id="ws">${SECS}</b></div></div>
  <div class="opptick" id="ot"></div>`);
@@ -517,8 +526,8 @@ app.addEventListener('click',e=>{
   case 'opps':opps();break;
   case 'rand':need(()=>{opp=BOTS[Math.floor(Math.random()*BOTS.length)];pick()});break;
   case 'opp':need(()=>{opp=BOTS[+v];pick()});break;
-  case 'cat':duel(shuf(Q.filter(r=>r[0]==v)).slice(0,8));break;
-  case 'mix':duel(pickRows(8));break;
+  case 'cat':duel(v);break;
+  case 'mix':duel(shuf(CATS)[0].id);break;
   case 'next':next();break;
   case 'seerev':app.querySelector('#rev')?.previousElementSibling.scrollIntoView({behavior:'smooth',block:'start'});break;
   case 'start':play();break;
