@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-27T15:31:18.719Z",
+ "updated": "2026-12-29T11:40:02.000Z",
  "stories": [
   {
-   "id": "heart-rate-and-intraprocedural-events-in-ami-pci",
-   "cat": "Coronary",
+   "id": "balloon-expandable-tavr-vs-savr-reconstructed-ipd",
+   "cat": "Structural",
    "src": "Front CVM",
-   "date": "2026-12-23",
-   "dateLabel": "23 Dec 2026",
-   "title": "Heart rate and intraprocedural events in AMI PCI",
-   "summary": "In 160 AMI patients undergoing PCI, higher heart rate before the procedure was linked to intraprocedural hemodynamic, rhythm or coronary events (16 patients); exploratory, single-centre.",
-   "url": "https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2026.2055066/full",
-   "icon": "wave"
+   "date": "2026-12-24",
+   "dateLabel": "24 Dec 2026",
+   "title": "Balloon-expandable TAVR vs SAVR: reconstructed IPD",
+   "summary": "Across PARTNER 1-3 and RHEIA (4,174 patients), survival was similar (HR 1.005); late signals after 1 year favoured SAVR but depended on trial selection.",
+   "url": "https://doi.org/10.3389/fcvm.2026.2008367",
+   "icon": "valve"
   },
   {
    "id": "balloon-vs-self-expanding-tavr-valves",
@@ -24,6 +24,17 @@
    "icon": "valve"
   },
   {
+   "id": "heart-rate-and-intraprocedural-events-in-ami-pci",
+   "cat": "Coronary",
+   "src": "Front CVM",
+   "date": "2026-12-23",
+   "dateLabel": "23 Dec 2026",
+   "title": "Heart rate and intraprocedural events in AMI PCI",
+   "summary": "In 160 AMI patients undergoing PCI, higher heart rate before the procedure was linked to intraprocedural hemodynamic, rhythm or coronary events (16 patients); exploratory, single-centre.",
+   "url": "https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2026.2055066/full",
+   "icon": "wave"
+  },
+  {
    "id": "ivus-myocardial-bridges-after-cto-pci",
    "cat": "Imaging",
    "src": "Front CVM",
@@ -35,17 +46,6 @@
    "icon": "ct"
   },
   {
-   "id": "safe-pfo-design-cocoon-vs-amplatzer",
-   "cat": "Structural",
-   "src": "EIJ",
-   "date": "2026-12-21",
-   "dateLabel": "21 Dec 2026",
-   "title": "SAFE-PFO design (Cocoon vs Amplatzer)",
-   "summary": "Planned 1,260-patient, 3:1 randomized European trial testing whether the Cocoon PFO occluder is noninferior to Amplatzer for 12-month stroke/TIA or death; no results yet.",
-   "url": "https://eurointervention.pcronline.com/article/cocoon-versus-amplatzer-device-for-percutaneous-patent-foramen-ovale-closure-rationale-and-design-of-the-safe-pfo-trial",
-   "icon": "drop"
-  },
-  {
    "id": "biomag-ii-design-freesolve-magnesium-scaffold",
    "cat": "Coronary",
    "src": "EIJ",
@@ -55,6 +55,17 @@
    "summary": "Ongoing randomized trial (1,859 patients) testing whether the Freesolve resorbable magnesium scaffold is noninferior to XIENCE for 12-month TLF; no results yet.",
    "url": "https://eurointervention.pcronline.com/article/a-randomised-non-inferiority-trial-comparing-a-sirolimus-eluting-resorbable-magnesium-scaffold-with-an-everolimus-eluting-stent-in-native-coronary-lesions-rationale-and-design-of-the-biomag-ii-trial",
    "icon": "balloon"
+  },
+  {
+   "id": "safe-pfo-design-cocoon-vs-amplatzer",
+   "cat": "Structural",
+   "src": "EIJ",
+   "date": "2026-12-21",
+   "dateLabel": "21 Dec 2026",
+   "title": "SAFE-PFO design (Cocoon vs Amplatzer)",
+   "summary": "Planned 1,260-patient, 3:1 randomized European trial testing whether the Cocoon PFO occluder is noninferior to Amplatzer for 12-month stroke/TIA or death; no results yet.",
+   "url": "https://eurointervention.pcronline.com/article/cocoon-versus-amplatzer-device-for-percutaneous-patent-foramen-ovale-closure-rationale-and-design-of-the-safe-pfo-trial",
+   "icon": "drop"
   },
   {
    "id": "revised-medicare-tavr-coverage",
@@ -90,17 +101,6 @@
    "icon": "valve"
   },
   {
-   "id": "native-vessel-pci-for-failing-vein-grafts",
-   "cat": "Coronary",
-   "src": "AJC",
-   "date": "2026-12-16",
-   "dateLabel": "16 Dec 2026",
-   "title": "Native-vessel PCI for failing vein grafts",
-   "summary": "Native coronary PCI in previous CABG patients with SVG failure is feasible with high technical success, but patients have a high incidence of follow-up MACE.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43198829",
-   "icon": "balloon"
-  },
-  {
    "id": "emboliner-embolic-protection-gets-ce-mark",
    "cat": "Structural",
    "src": "News",
@@ -110,6 +110,17 @@
    "summary": "The Emboliner full-body embolic protection device for TAVR is now approved in Europe as well as the US, backed by the PROTECT H2H trial against Sentinel.",
    "url": "https://citoday.com/news/emboliner-eps-approved-in-europe",
    "icon": "valve"
+  },
+  {
+   "id": "native-vessel-pci-for-failing-vein-grafts",
+   "cat": "Coronary",
+   "src": "AJC",
+   "date": "2026-12-16",
+   "dateLabel": "16 Dec 2026",
+   "title": "Native-vessel PCI for failing vein grafts",
+   "summary": "Native coronary PCI in previous CABG patients with SVG failure is feasible with high technical success, but patients have a high incidence of follow-up MACE.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43198829",
+   "icon": "balloon"
   },
   {
    "id": "swisstavi-life-expectancy-after-tavr",
@@ -134,6 +145,17 @@
    "icon": "lung"
   },
   {
+   "id": "oracle-orbital-vs-rotational-atherectomy",
+   "cat": "Coronary",
+   "src": "JACC CI",
+   "date": "2026-12-15",
+   "dateLabel": "15 Dec 2026",
+   "title": "ORACLE: orbital vs rotational atherectomy",
+   "summary": "In a 40-patient mechanistic randomized trial with serial physiology, orbital atherectomy caused less acute coronary microvascular injury than rotational atherectomy.",
+   "url": "https://doi.org/10.1016/j.jcin.2026.10.042",
+   "icon": "wave"
+  },
+  {
    "id": "1-vs-2-stent-bifurcation-pci-in-chip-patients",
    "cat": "Coronary",
    "src": "JACC CI",
@@ -143,28 +165,6 @@
    "summary": "In complex high-risk bifurcation PCI, a 1-stent strategy gives lower 5-year TLF (7.7% vs 14.0%) and TLR than 2 stents, with similar cardiac death and MI.",
    "url": "https://www.jacc.org/doi/10.1016/j.jcin.2026.09.031",
    "icon": "balloon"
-  },
-  {
-   "id": "peitho-3",
-   "cat": "Endovascular",
-   "src": "Lancet",
-   "date": "2026-12-14",
-   "dateLabel": "14 Dec 2026",
-   "title": "PEITHO-3",
-   "summary": "In intermediate-high-risk PE, reduced-dose alteplase does not significantly reduce 30-day death, decompensation or recurrence (4% vs 5%) and causes more major bleeding (6 vs 0).",
-   "url": "https://criticalcarereviews.com/trial-summaries-critiques/peitho-3",
-   "icon": "lung"
-  },
-  {
-   "id": "risk-factor-control-before-pci",
-   "cat": "Coronary",
-   "src": "EHJ",
-   "date": "2026-12-14",
-   "dateLabel": "14 Dec 2026",
-   "title": "Risk-factor control before PCI",
-   "summary": "The fewer risk factors controlled before PCI, the higher the 1-year death, MI or stroke (6.1% with one or none vs 4.1% with all four; 19,651 PCIs).",
-   "url": "https://solaci.org/en/2026/12/16/risk-factor-control-prior-to-percutaneous-coronary-intervention-an-analysis-of-its-cardiovascular-impact-at-a-tertiary-center/",
-   "icon": "drop"
   },
   {
    "id": "engulf-h-lo-pe-thrombectomy",
@@ -186,6 +186,28 @@
    "title": "Early vs delayed PCI in NSTEMI with stable HF",
    "summary": "In NSTEMI with stable heart failure, PCI within 24 h was linked to more adverse events and reinfarction than delayed PCI, with similar mortality (~4,400 matched patients).",
    "url": "https://medicaldialogues.in/cardiology-ctvs/news/early-pci-linked-to-higher-adverse-event-risk-in-nstemi-patients-with-stable-heart-failure-study-184732",
+   "icon": "drop"
+  },
+  {
+   "id": "peitho-3",
+   "cat": "Endovascular",
+   "src": "Lancet",
+   "date": "2026-12-14",
+   "dateLabel": "14 Dec 2026",
+   "title": "PEITHO-3",
+   "summary": "In intermediate-high-risk PE, reduced-dose alteplase does not significantly reduce 30-day death, decompensation or recurrence (4% vs 5%) and causes more major bleeding (6 vs 0).",
+   "url": "https://criticalcarereviews.com/trial-summaries-critiques/peitho-3",
+   "icon": "lung"
+  },
+  {
+   "id": "risk-factor-control-before-pci",
+   "cat": "Coronary",
+   "src": "EHJ",
+   "date": "2026-12-14",
+   "dateLabel": "14 Dec 2026",
+   "title": "Risk-factor control before PCI",
+   "summary": "The fewer risk factors controlled before PCI, the higher the 1-year death, MI or stroke (6.1% with one or none vs 4.1% with all four; 19,651 PCIs).",
+   "url": "https://solaci.org/en/2026/12/16/risk-factor-control-prior-to-percutaneous-coronary-intervention-an-analysis-of-its-cardiovascular-impact-at-a-tertiary-center/",
    "icon": "drop"
   },
   {
@@ -211,17 +233,6 @@
    "icon": "drop"
   },
   {
-   "id": "triplace",
-   "cat": "Structural",
-   "src": "JACC CI",
-   "date": "2026-12-11",
-   "dateLabel": "11 Dec 2026",
-   "title": "TRIPLACE",
-   "summary": "TTVR removes more TR than T-TEER but carries early excess deaths; compared with medical therapy it was linked to less death or HF admission.",
-   "url": "https://www.tctmd.com/news/ttvr-t-teer-or-meds-triplace-data-help-refine-who-gets-what-and-when",
-   "icon": "valve"
-  },
-  {
    "id": "tavve-pivotal-envve-valve",
    "cat": "Endovascular",
    "src": "News",
@@ -233,14 +244,14 @@
    "icon": "vessel"
   },
   {
-   "id": "pro-tavi-cost-utility",
+   "id": "triplace",
    "cat": "Structural",
-   "src": "PCR LV",
-   "date": "2026-12-10",
-   "dateLabel": "10 Dec 2026",
-   "title": "PRO-TAVI cost-utility",
-   "summary": "Deferring PCI until after TAVI saves about €6,000 per patient at 1 year with negligible QALY loss; lifetime cost-effectiveness is uncertain.",
-   "url": "https://www.tctmd.com/news/deferring-pci-until-after-tavi-saves-money-pro-tavi",
+   "src": "JACC CI",
+   "date": "2026-12-11",
+   "dateLabel": "11 Dec 2026",
+   "title": "TRIPLACE",
+   "summary": "TTVR removes more TR than T-TEER but carries early excess deaths; compared with medical therapy it was linked to less death or HF admission.",
+   "url": "https://www.tctmd.com/news/ttvr-t-teer-or-meds-triplace-data-help-refine-who-gets-what-and-when",
    "icon": "valve"
   },
   {
@@ -266,25 +277,25 @@
    "icon": "drop"
   },
   {
-   "id": "crystalline-vs-amorphous-paclitaxel-dcbs",
-   "cat": "Coronary",
-   "src": "EIJ",
-   "date": "2026-12-07",
-   "dateLabel": "7 Dec 2026",
-   "title": "Crystalline vs amorphous paclitaxel DCBs",
-   "summary": "In de novo CAD, paclitaxel morphology does not matter: crystalline and amorphous DCBs had similar TLR and late lumen loss (21 RCTs, 3,058 patients).",
-   "url": "https://eurointervention.pcronline.com/article/crystalline-versus-amorphous-paclitaxel-coated-balloons-for-de-novo-coronary-artery-disease-a-network-meta-analysis-of-randomised-trials",
-   "icon": "balloon"
+   "id": "pro-tavi-cost-utility",
+   "cat": "Structural",
+   "src": "PCR LV",
+   "date": "2026-12-10",
+   "dateLabel": "10 Dec 2026",
+   "title": "PRO-TAVI cost-utility",
+   "summary": "Deferring PCI until after TAVI saves about €6,000 per patient at 1 year with negligible QALY loss; lifetime cost-effectiveness is uncertain.",
+   "url": "https://www.tctmd.com/news/deferring-pci-until-after-tavi-saves-money-pro-tavi",
+   "icon": "valve"
   },
   {
-   "id": "combined-oct-niraf-catheter",
+   "id": "combine-intervene-design",
    "cat": "Imaging",
    "src": "EIJ",
    "date": "2026-12-07",
    "dateLabel": "7 Dec 2026",
-   "title": "Combined OCT-NIRAF catheter",
-   "summary": "A combined OCT-NIRAF catheter works in patients (98% of frames analysable), and its signal was highest in ACS culprits and thin-cap fibroatheromas (31 patients).",
-   "url": "https://eurointervention.pcronline.com/article/clinical-evaluation-of-a-combined-optical-coherence-tomography-and-near-infrared-autofluorescence-imaging-catheter",
+   "title": "COMBINE-INTERVENE design",
+   "summary": "Sham-controlled trial (1,223 patients) testing whether also treating OCT-defined vulnerable plaques improves outcomes beyond FFR-only guided multivessel PCI.",
+   "url": "https://eurointervention.pcronline.com/article/combined-ischaemia-and-vulnerable-plaque-percutaneous-coronary-intervention-to-reduce-cardiovascular-events-design-and-rationale-of-the-combine-intervene-trial",
    "icon": "ct"
   },
   {
@@ -299,15 +310,26 @@
    "icon": "balloon"
   },
   {
-   "id": "combine-intervene-design",
+   "id": "combined-oct-niraf-catheter",
    "cat": "Imaging",
    "src": "EIJ",
    "date": "2026-12-07",
    "dateLabel": "7 Dec 2026",
-   "title": "COMBINE-INTERVENE design",
-   "summary": "Sham-controlled trial (1,223 patients) testing whether also treating OCT-defined vulnerable plaques improves outcomes beyond FFR-only guided multivessel PCI.",
-   "url": "https://eurointervention.pcronline.com/article/combined-ischaemia-and-vulnerable-plaque-percutaneous-coronary-intervention-to-reduce-cardiovascular-events-design-and-rationale-of-the-combine-intervene-trial",
+   "title": "Combined OCT-NIRAF catheter",
+   "summary": "A combined OCT-NIRAF catheter works in patients (98% of frames analysable), and its signal was highest in ACS culprits and thin-cap fibroatheromas (31 patients).",
+   "url": "https://eurointervention.pcronline.com/article/clinical-evaluation-of-a-combined-optical-coherence-tomography-and-near-infrared-autofluorescence-imaging-catheter",
    "icon": "ct"
+  },
+  {
+   "id": "crystalline-vs-amorphous-paclitaxel-dcbs",
+   "cat": "Coronary",
+   "src": "EIJ",
+   "date": "2026-12-07",
+   "dateLabel": "7 Dec 2026",
+   "title": "Crystalline vs amorphous paclitaxel DCBs",
+   "summary": "In de novo CAD, paclitaxel morphology does not matter: crystalline and amorphous DCBs had similar TLR and late lumen loss (21 RCTs, 3,058 patients).",
+   "url": "https://eurointervention.pcronline.com/article/crystalline-versus-amorphous-paclitaxel-coated-balloons-for-de-novo-coronary-artery-disease-a-network-meta-analysis-of-randomised-trials",
+   "icon": "balloon"
   },
   {
    "id": "orfan-ct-fat-attenuation-index",
@@ -332,17 +354,6 @@
    "icon": "wave"
   },
   {
-   "id": "scapis-ct-plaque-volume-and-coronary-events",
-   "cat": "Imaging",
-   "src": "JACC CVI",
-   "date": "2026-12-01",
-   "dateLabel": "Dec 2026",
-   "title": "SCAPIS: CT plaque volume and coronary events",
-   "summary": "Most coronary events (77%) occur without 50% or greater stenosis, and high CT plaque volume carries 5.3-fold risk even with CAC 0 (23,314 people).",
-   "url": "https://www.diagnosticimaging.com/view/landmark-ct-study-value-atherosclerosis-centered-approach-preventing-cardiovascular-events",
-   "icon": "ct"
-  },
-  {
    "id": "dcb-vs-des-in-bypass-grafts-j-pci-outcome",
    "cat": "Coronary",
    "src": "JACC CI",
@@ -352,6 +363,17 @@
    "summary": "For bypass graft lesions, drug-coated balloons give 1-year MACE similar to DES in a nationwide Japanese registry.",
    "url": "https://www.jacc.org/journal/interventions",
    "icon": "balloon"
+  },
+  {
+   "id": "scapis-ct-plaque-volume-and-coronary-events",
+   "cat": "Imaging",
+   "src": "JACC CVI",
+   "date": "2026-12-01",
+   "dateLabel": "Dec 2026",
+   "title": "SCAPIS: CT plaque volume and coronary events",
+   "summary": "Most coronary events (77%) occur without 50% or greater stenosis, and high CT plaque volume carries 5.3-fold risk even with CAC 0 (23,314 people).",
+   "url": "https://www.diagnosticimaging.com/view/landmark-ct-study-value-atherosclerosis-centered-approach-preventing-cardiovascular-events",
+   "icon": "ct"
   },
   {
    "id": "symplicity-spyral-radial-rdn",
@@ -398,17 +420,6 @@
    "icon": "valve"
   },
   {
-   "id": "t-teer-rct-meta-analysis",
-   "cat": "Structural",
-   "src": "PCR LV",
-   "date": "2026-11-22",
-   "dateLabel": "22 Nov 2026",
-   "title": "T-TEER RCT meta-analysis",
-   "summary": "Tricuspid TEER reduces 2-year HF hospitalization compared with medical therapy (22.1% vs 34.1%) but has not shown a survival benefit (3 RCTs, 1,232 patients).",
-   "url": "https://www.tctmd.com/news/t-teer-data-point-fewer-hf-hospitalizations-meta-analysis",
-   "icon": "valve"
-  },
-  {
    "id": "compare-tavi-1",
    "cat": "Structural",
    "src": "PCR LV",
@@ -417,6 +428,17 @@
    "title": "COMPARE-TAVI 1",
    "summary": "Myval matches Sapien for 3-year composite outcomes and 5-year mortality, but needs more pacemakers and leaves more moderate AR.",
    "url": "https://www.tctmd.com/news/compare-tavi-1-no-big-surprises-myval-vs-sapien-3-and-5-years",
+   "icon": "valve"
+  },
+  {
+   "id": "t-teer-rct-meta-analysis",
+   "cat": "Structural",
+   "src": "PCR LV",
+   "date": "2026-11-22",
+   "dateLabel": "22 Nov 2026",
+   "title": "T-TEER RCT meta-analysis",
+   "summary": "Tricuspid TEER reduces 2-year HF hospitalization compared with medical therapy (22.1% vs 34.1%) but has not shown a survival benefit (3 RCTs, 1,232 patients).",
+   "url": "https://www.tctmd.com/news/t-teer-data-point-fewer-hf-hospitalizations-meta-analysis",
    "icon": "valve"
   },
   {
