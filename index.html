@@ -146,6 +146,16 @@ document.querySelectorAll('.links').forEach(l=>l.hidden=!CATH360.infoPages);
 document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();moreBox.close();infoFrame.src='about:blank';infoBox.showModal();setTimeout(()=>{infoFrame.src=a.getAttribute('href')},0)}));
 document.getElementById('more').addEventListener('click',()=>moreBox.showModal());
 for(const d of[infoBox,moreBox]){d.querySelector('.x').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+// Always open on the first app. Phones restore the old swipe position on reload, and an app that scrolls inside its frame can move the page; undo both until the visitor touches, swipes or types.
+try{history.scrollRestoration='manual'}catch(e){}
+let moved=false;const stop=()=>{moved=true};
+for(const t of['pointerdown','touchstart','wheel','keydown'])addEventListener(t,stop,{passive:true,capture:true});
+addEventListener('message',e=>{if(e.data&&e.data.cath360==='used')stop()});
+links.forEach(l=>l.addEventListener('click',stop,true));
+const home=()=>{if(!moved&&main.scrollLeft){main.scrollLeft=0;mark()}};
+main.addEventListener('scroll',home,{passive:true});
+addEventListener('pageshow',home);addEventListener('load',home);
+setTimeout(stop,10000);
 mark();paint();
 }
 </script>
