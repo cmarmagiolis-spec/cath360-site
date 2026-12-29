@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-29T11:40:02.000Z",
+ "updated": "2026-12-29T11:59:37.000Z",
  "stories": [
+  {
+   "id": "jama-synopsis-2026-acc-aha-acute-pe-guideline",
+   "cat": "Endovascular",
+   "src": "JAMA",
+   "date": "2026-12-28",
+   "dateLabel": "28 Dec 2026",
+   "title": "JAMA synopsis: 2026 ACC/AHA acute PE guideline",
+   "summary": "Synopsis of the 2026 PE guideline: advanced therapies (catheter lysis, thrombectomy) are reasonable in category E1 and may be considered in D1-2; PE response teams recommended.",
+   "url": "https://jamanetwork.com/journals/jama/article-abstract/2858483",
+   "icon": "lung"
+  },
   {
    "id": "balloon-expandable-tavr-vs-savr-reconstructed-ipd",
    "cat": "Structural",
@@ -11,6 +22,28 @@
    "summary": "Across PARTNER 1-3 and RHEIA (4,174 patients), survival was similar (HR 1.005); late signals after 1 year favoured SAVR but depended on trial selection.",
    "url": "https://doi.org/10.3389/fcvm.2026.2008367",
    "icon": "valve"
+  },
+  {
+   "id": "af-after-pfo-closure-2-year-monitoring",
+   "cat": "Structural",
+   "src": "JAMA Cardiol",
+   "date": "2026-12-23",
+   "dateLabel": "23 Dec 2026",
+   "title": "AF after PFO closure: 2-year monitoring",
+   "summary": "AF was detected in 34% of 238 patients within 24 months of PFO closure, mostly early (median 18 days) and self-limited; late new AF was rare (1.7%).",
+   "url": "https://jamanetwork.com/journals/jamacardiology/fullarticle/2858302",
+   "icon": "drop"
+  },
+  {
+   "id": "option-stemi-anemia-and-revascularization-timing",
+   "cat": "Coronary",
+   "src": "JAMA Cardiol",
+   "date": "2026-12-23",
+   "dateLabel": "23 Dec 2026",
+   "title": "OPTION-STEMI: anemia and revascularization timing",
+   "summary": "Post hoc OPTION-STEMI analysis of whether baseline anemia changes the effect of immediate vs staged complete revascularization; results are behind the paywall.",
+   "url": "https://jamanetwork.com/journals/jamacardiology/fullarticle/2858303",
+   "icon": "balloon"
   },
   {
    "id": "balloon-vs-self-expanding-tavr-valves",
@@ -66,6 +99,28 @@
    "summary": "Planned 1,260-patient, 3:1 randomized European trial testing whether the Cocoon PFO occluder is noninferior to Amplatzer for 12-month stroke/TIA or death; no results yet.",
    "url": "https://eurointervention.pcronline.com/article/cocoon-versus-amplatzer-device-for-percutaneous-patent-foramen-ovale-closure-rationale-and-design-of-the-safe-pfo-trial",
    "icon": "drop"
+  },
+  {
+   "id": "invasive-hemodynamics-during-high-risk-pci",
+   "cat": "Coronary",
+   "src": "CCI",
+   "date": "2026-12-20",
+   "dateLabel": "20 Dec 2026",
+   "title": "Invasive hemodynamics during high-risk PCI",
+   "summary": "Pre-PCI LV filling pressure of 18 mmHg or more (34% of patients) predicted death (LVEF-adjusted HR 3.81); 18% died in follow-up; periprocedural changes did not predict it.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43218792",
+   "icon": "pump"
+  },
+  {
+   "id": "ecg-score-plus-ventricular-activation-time-for-post-tavi-pacemaker",
+   "cat": "Structural",
+   "src": "CCI",
+   "date": "2026-12-20",
+   "dateLabel": "20 Dec 2026",
+   "title": "ECG score plus ventricular activation time for post-TAVI pacemaker",
+   "summary": "In 109 transfemoral TAVI patients (14.7% needed a pacemaker), adding ventricular activation time to a 6-item ECG score raised AUC from 0.884 to 0.927; external validation needed.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43218812",
+   "icon": "wave"
   },
   {
    "id": "revised-medicare-tavr-coverage",
@@ -154,6 +209,17 @@
    "summary": "In a 40-patient mechanistic randomized trial with serial physiology, orbital atherectomy caused less acute coronary microvascular injury than rotational atherectomy.",
    "url": "https://doi.org/10.1016/j.jcin.2026.10.042",
    "icon": "wave"
+  },
+  {
+   "id": "occupi-oct-guidance-for-left-main-pci",
+   "cat": "Imaging",
+   "src": "JACC CI",
+   "date": "2026-12-14",
+   "dateLabel": "14 Dec 2026",
+   "title": "OCCUPI: OCT guidance for left main PCI",
+   "summary": "In left main PCI within the randomized OCCUPI trial, OCT guidance gave a significantly lower primary endpoint rate than angiography guidance.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43187131",
+   "icon": "ct"
   },
   {
    "id": "1-vs-2-stent-bifurcation-pci-in-chip-patients",
